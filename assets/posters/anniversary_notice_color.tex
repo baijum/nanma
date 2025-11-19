@@ -1,24 +1,17 @@
 \documentclass[12pt,a5paper,landscape]{article}
 % Compile with XeLaTeX. Ensure Malayalam fonts are installed.
-% This generates a single A5 landscape notice per page with vibrant colors.
+% Modern clean design for Anniversary Notice
 
 \usepackage{geometry}
 \geometry{margin=0.5cm}
 
 \usepackage{xcolor}
-% Vibrant colors
-\definecolor{textBlack}{RGB}{20,20,30}
-\definecolor{headerBlue}{RGB}{30,100,180}
-\definecolor{accentRed}{RGB}{200,30,30}
-\definecolor{accentOrange}{RGB}{255,140,0}
-\definecolor{accentGreen}{RGB}{50,180,80}
-\definecolor{accentPurple}{RGB}{150,50,200}
-\definecolor{lightBlue}{RGB}{230,240,255}
-\definecolor{lightOrange}{RGB}{255,245,230}
-\definecolor{borderBlue}{RGB}{50,120,200}
-\definecolor{decorationGreen}{RGB}{60,200,100}
-\definecolor{decorationPurple}{RGB}{180,80,220}
-\definecolor{titleColor}{RGB}{0,0,0}
+% Modern Theme Colors: Blue & Gold
+\definecolor{primaryBlue}{RGB}{10, 50, 100}    % Deep Royal Blue
+\definecolor{accentGold}{RGB}{200, 150, 50}    % Muted Gold
+\definecolor{textDark}{RGB}{30, 30, 40}        % Dark Slate Grey
+\definecolor{bgLight}{RGB}{252, 253, 255}      % Off-white/Blue tint
+\definecolor{borderBlue}{RGB}{10, 50, 100}     % Same as primary
 
 \usepackage{fontspec}
 \usepackage{polyglossia}
@@ -54,22 +47,6 @@
   }
 }
 
-% Suruma font for highlighted text (with fallbacks)
-\IfFontExistsTF{Suruma}{
-  \newfontfamily\surumafont[Script=Malayalam]{Suruma}
-}{
-  \IfFontExistsTF{Malayalam Sangam MN}{
-    \newfontfamily\surumafont{Malayalam Sangam MN}
-  }{
-    \IfFontExistsTF{Malayalam MN}{
-      \newfontfamily\surumafont{Malayalam MN}
-    }{
-      % Fallback to bold version of regular Malayalam font
-      \let\surumafont\malayalamfont
-    }
-  }
-}
-
 % Latin sans font selection with fallback
 \IfFontExistsTF{TeX Gyre Heros}{
   \newfontfamily\englishfont{TeX Gyre Heros}
@@ -85,245 +62,110 @@
 }
 
 \usepackage{graphicx}
-
 \usepackage{tikz}
-\usetikzlibrary{calc, shadows.blur, backgrounds, decorations.text, decorations.pathmorphing, patterns}
+\usetikzlibrary{calc, shapes.geometric} 
 
 \pagestyle{empty}
 
 \begin{document}
 
-% A5 landscape: 21cm × 14.8cm
-% Single notice per page
-
-% Background with oil paint effect
+% A5 landscape: 21cm x 14.8cm
 \begin{tikzpicture}[remember picture, overlay]
-  % Base background
-  \fill[color=lightBlue] (current page.south west) rectangle (current page.north east);
+  % 1. Clean Background
+  \fill[bgLight] (current page.south west) rectangle (current page.north east);
   
-  % Oil paint effect - organic blob shapes with gradients
-  % Top left area
-  \shade[ball color=accentOrange!30, opacity=0.4] (current page.north west) circle (4cm);
-  \shade[ball color=accentPurple!25, opacity=0.3] ($(current page.north west)+(2cm,-1cm)$) circle (3.5cm);
-  \shade[ball color=accentGreen!20, opacity=0.35] ($(current page.north west)+(5cm,-2cm)$) circle (3cm);
-  
-  % Top right area
-  \shade[ball color=accentGreen!30, opacity=0.4] ($(current page.north east)+(-3cm,0)$) circle (4cm);
-  \shade[ball color=accentOrange!25, opacity=0.3] ($(current page.north east)+(-5cm,-1.5cm)$) circle (3.5cm);
-  \shade[ball color=accentPurple!20, opacity=0.35] ($(current page.north east)+(-2cm,-2cm)$) circle (3cm);
-  
-  % Middle area
-  \shade[ball color=accentPurple!30, opacity=0.35] ($(current page.west)+(0,-7cm)$) circle (5cm);
-  \shade[ball color=accentGreen!25, opacity=0.3] ($(current page.center)+(-2cm,-1cm)$) circle (4cm);
-  \shade[ball color=accentOrange!20, opacity=0.35] ($(current page.center)+(3cm,-2cm)$) circle (3.5cm);
-  
-  % Bottom area
-  \shade[ball color=accentOrange!30, opacity=0.4] ($(current page.south west)+(3cm,2cm)$) circle (4cm);
-  \shade[ball color=accentGreen!25, opacity=0.3] ($(current page.south west)+(6cm,1cm)$) circle (3.5cm);
-  \shade[ball color=accentPurple!30, opacity=0.35] ($(current page.south east)+(-4cm,2cm)$) circle (4cm);
-  \shade[ball color=accentOrange!20, opacity=0.3] ($(current page.south east)+(-6cm,1cm)$) circle (3cm);
-  
-  % Additional texture layers
-  \shade[ball color=lightOrange!40, opacity=0.2] ($(current page.center)+(0,-3cm)$) circle (6cm);
-  \shade[ball color=lightBlue!30, opacity=0.25] ($(current page.center)+(0,2cm)$) circle (5cm);
-\end{tikzpicture}
-
-\begin{tikzpicture}[remember picture, overlay]
-
-  % A5 landscape notice
+  % 2. Main Frame (Simple & Elegant)
   \node[anchor=center, inner sep=0pt,
-        fill=white, minimum width=20cm, minimum height=14.5cm,
-        rounded corners=8pt, blur shadow={shadow blur steps=8, shadow xshift=0.2cm, shadow yshift=-0.2cm, shadow opacity=0.3}]
+        fill=white, minimum width=20cm, minimum height=14cm,
+        rounded corners=6pt, draw=primaryBlue, line width=1.5pt]
         (notice) at (current page.center) {};
+        
+  % Inner Gold Border
+  \draw[accentGold, line width=1pt, rounded corners=4pt] 
+       ($(notice.north west)+(0.15cm,-0.15cm)$) rectangle ($(notice.south east)+(-0.15cm,0.15cm)$);
+
+  % 3. Header Section
+  % Solid Blue Block at Top
+  \fill[primaryBlue, rounded corners=4pt] 
+       ($(notice.north west)+(0.15cm,-0.15cm)$) rectangle ($(notice.north east)+(-0.15cm,-2.8cm)$);
+       
+  % Registration Number (Top Right)
+  \node[anchor=north east, text=white, opacity=0.8] at ($(notice.north east)+(-0.5cm,-0.3cm)$) {
+    {\englishfont\fontsize{7}{9}\selectfont (REG NO: KKD/CA/798/2017)}
+  };
   
-  % Oil paint effect inside notice area - dim colors for readability
-  % Top area of notice
-  \shade[ball color=accentOrange!10, opacity=0.25] ($(notice.north west)+(2cm,-1cm)$) circle (3cm);
-  \shade[ball color=accentPurple!8, opacity=0.2] ($(notice.north west)+(5cm,-1.5cm)$) circle (2.5cm);
-  \shade[ball color=accentGreen!10, opacity=0.25] ($(notice.north east)+(-3cm,-1cm)$) circle (3cm);
-  \shade[ball color=accentOrange!8, opacity=0.2] ($(notice.north east)+(-6cm,-1.5cm)$) circle (2.5cm);
-  
-  % Middle area of notice
-  \shade[ball color=accentPurple!10, opacity=0.2] ($(notice.west)+(1cm,-3cm)$) circle (3.5cm);
-  \shade[ball color=accentGreen!8, opacity=0.2] ($(notice.center)+(-2cm,-1cm)$) circle (3cm);
-  \shade[ball color=accentOrange!8, opacity=0.2] ($(notice.center)+(2cm,-2cm)$) circle (2.5cm);
-  \shade[ball color=accentPurple!8, opacity=0.2] ($(notice.east)+(-1cm,-3cm)$) circle (3.5cm);
-  
-  % Bottom area of notice
-  \shade[ball color=accentGreen!10, opacity=0.25] ($(notice.south west)+(3cm,2cm)$) circle (3cm);
-  \shade[ball color=accentOrange!8, opacity=0.2] ($(notice.south west)+(6cm,1.5cm)$) circle (2.5cm);
-  \shade[ball color=accentPurple!10, opacity=0.25] ($(notice.south east)+(-3cm,2cm)$) circle (3cm);
-  \shade[ball color=accentGreen!8, opacity=0.2] ($(notice.south east)+(-6cm,1.5cm)$) circle (2.5cm);
-  
-  % Subtle texture layers
-  \shade[ball color=lightOrange!15, opacity=0.15] ($(notice.center)+(0,-2cm)$) circle (4cm);
-  \shade[ball color=lightBlue!12, opacity=0.15] ($(notice.center)+(0,1cm)$) circle (3.5cm);
-  
-  % Notice border with vibrant color
-  \draw[rounded corners=8pt, borderBlue, line width=3pt] 
-        (notice.north west) rectangle (notice.south east);
-  
-  % Notice header decoration with vibrant blue
-  \fill[rounded corners=8pt, headerBlue] 
-        (notice.north west) rectangle ($(notice.north east)+(0,-2.2cm)$);
-  \draw[rounded corners=8pt, borderBlue, line width=2pt] 
-        (notice.north west) -- ($(notice.north west)+(0,-2.2cm)$) -- 
-        ($(notice.north east)+(0,-2.2cm)$) -- (notice.north east);
-  
-  % Decorative corner elements in header
-  \draw[white!70, line width=1.5pt] 
-    ($(notice.north west)+(0.5cm,-0.3cm)$) -- ($(notice.north west)+(0.5cm,-0.6cm)$) -- 
-    ($(notice.north west)+(0.2cm,-0.6cm)$);
-  \draw[white!70, line width=1.5pt] 
-    ($(notice.north east)+(-0.5cm,-0.3cm)$) -- ($(notice.north east)+(-0.5cm,-0.6cm)$) -- 
-    ($(notice.north east)+(-0.2cm,-0.6cm)$);
-  
-  % Decorative wavy line under header
-  \draw[white!50, line width=1pt] 
-    ($(notice.north west)+(0.5cm,-2.1cm)$) .. controls ($(notice.north west)+(5cm,-2.3cm)$) and 
-    ($(notice.north west)+(10cm,-2.1cm)$) .. ($(notice.north west)+(15cm,-2.3cm)$) .. 
-    controls ($(notice.north west)+(18cm,-2.1cm)$) .. ($(notice.north east)+(-0.5cm,-2.1cm)$);
-  
-  % Registration number (top-right) - white text on blue
-  \node[anchor=north east, inner sep=0.4cm, align=right, text=white]
-        at ($(notice.north east)+(-0.2cm,-0.2cm)$) {
-    {\englishfont\fontsize{8}{10}\selectfont
-     (REG NO: KKD/CA/798/2017)}
+  % Logo & Association Name
+  \node[anchor=center] at ($(notice.north)+(0,-1.5cm)$) {
+     \begin{tabular}{c c}
+        % Logo circle crop effect
+        \begin{tikzpicture}
+            \node[circle, inner sep=0pt, minimum size=1.8cm, fill=white] (bg) {};
+            \node[circle, inner sep=0pt, minimum size=1.7cm, path picture={
+               \node at (path picture bounding box.center){
+                   \includegraphics[width=1.8cm]{assets/posters/logo.jpg}
+               };
+            }] at (bg) {};
+        \end{tikzpicture} & 
+        \hspace{0.3cm}
+        \parbox{14cm}{\centering 
+          {\malayalamfont\bfseries\color{white}\fontsize{24}{28}\selectfont നന്മ റസിഡന്റ്സ് അസോസിയേഷൻ}
+        }
+     \end{tabular}
   };
 
-  % Notice content
-  \node[anchor=north, inner sep=0.6cm, align=center, text=textBlack]
-        at ($(notice.north)+(0,-0.1cm)$) {
-    \parbox{18.8cm}{\centering
-      % Association name with logo
-      \begin{tabular}[b]{@{}c@{\hspace{0.4cm}}c@{}}
-        \includegraphics[width=2cm]{assets/posters/logo.jpg} &
-        \raisebox{2em}{\malayalamfont\bfseries\fontsize{24}{28}\selectfont\color{white}
-         നന്മ റസിഡന്റ്സ് അസോസിയേഷൻ}
-      \end{tabular}\\[0.6em]
+  % 4. Body Content
+  \node[anchor=north, inner sep=0pt] at ($(notice.north)+(0,-3.2cm)$) {
+    \parbox{18cm}{\centering
       
-      % Decorative stars around title
-      {\color{accentOrange}$\star$} \hspace{0.3cm}
-      % Anniversary title with vibrant color
-      {\malayalamfont\bfseries\fontsize{30}{34}\selectfont\color{titleColor}
-       8-ാം വാർഷികാഘോഷം}
-      \hspace{0.3cm} {\color{accentOrange}$\star$}
-      \\[1.2em]
+      % Title
+      {\malayalamfont\bfseries\color{primaryBlue}\fontsize{32}{38}\selectfont 8-ാം വാർഷികാഘോഷം}
+      \\[0.6em]
       
-      % Decorative separator after title with colorful elements
-      {\color{accentOrange}\rule{3cm}{0.8pt}} \hspace{0.2cm}
-      {\color{accentOrange}$\bullet$} \hspace{0.1cm}
-      {\color{accentGreen}$\bullet$} \hspace{0.2cm}
-      {\color{accentOrange}\rule{3cm}{0.8pt}}
-      \\[0.8em]
-      
-      {\malayalamfont\fontsize{17}{21}\selectfont\color{textBlack}
-       2025 ഡിസം: 27 ശനി രാവിലെ 9 മുതൽ രാത്രി 10 വരെ}\\[1em]
-      
-      % Place
-      {\malayalamfont\fontsize{17}{21}\selectfont\color{textBlack}
-       സ്ഥലം: പാറക്കോട്ട്പറമ്പ്}\\[1.2em]
-      
-      % Decorative separator before description with colorful pattern
-      {\color{accentGreen}$\bullet$} \hspace{0.15cm}
-      {\color{accentGreen}$\bullet$} \hspace{0.15cm}
-      {\color{accentGreen}$\bullet$} \hspace{0.15cm}
-      {\color{accentGreen}$\bullet$} \hspace{0.15cm}
-      {\color{accentGreen}$\bullet$} \hspace{0.15cm}
-      {\color{accentGreen}$\bullet$} \hspace{0.15cm}
-      {\color{accentGreen}$\bullet$}
-      \\[0.8em]
-      
-      % Description
-      {\malayalamfont\fontsize{16}{20}\selectfont\color{textBlack}
-       വിവിധ മേഖലകളിൽ കഴിവ് തെളിയിച്ചവർക്ക് അനുമോദനം \\കലാ കായിക വിനോദ പരിപാടികൾ}\\[1.2em]
-      
-      % Literary competition with colorful dotted border
-      \tikz[baseline=(text.base)] \node[draw=accentPurple, dotted, line width=2pt, inner sep=0.5em, rounded corners=4pt] (text) {
-        {\malayalamfont\itshape\fontsize{20}{24}\selectfont\color{accentPurple}
-         ഡിസംബർ 14 ന് സാഹിത്യ മത്സരം}
-      };\\[1.2em]
-      
-      % Welcome message with vibrant color and decorative frame
-      \tikz[baseline=(welcome.base)] \node[draw=accentOrange, line width=2pt, rounded corners=6pt, inner sep=0.4em, fill=accentOrange!10] (welcome) {
-        {\malayalamfont\bfseries\fontsize{24}{28}\selectfont\color{accentOrange}
-         ഏവർക്കും സ്വാഗതം}
-      };
+      % Decorative Divider
+      \begin{tikzpicture}
+         \draw[accentGold, line width=1pt] (0,0) -- (3,0);
+         \node[accentGold] at (3.5,0) {$\star$};
+         \draw[accentGold, line width=1pt] (4,0) -- (7,0);
+      \end{tikzpicture}
+      \\[1em]
+
+      % Date & Place Block
+      {\malayalamfont\bfseries\color{textDark}\fontsize{18}{22}\selectfont
+       2025 ഡിസംബർ 27 ശനി \hspace{0.5em} $\bullet$ \hspace{0.5em} രാവിലെ 9 - രാത്രി 10}
+      \\[0.4em]
+      {\malayalamfont\bfseries\color{accentGold}\fontsize{16}{20}\selectfont
+       സ്ഥലം: പാറക്കോട്ട്പറമ്പ്}
+      \\[1.5em]
+
+      % Event Description
+      {\malayalamfont\bfseries\color{primaryBlue}\fontsize{16}{20}\selectfont
+       വിവിധ മേഖലകളിൽ കഴിവ് തെളിയിച്ചവർക്ക് അനുമോദനം \\
+       കലാ കായിക വിനോദ പരിപാടികൾ}
+      \\[1.5em]
+
+      % Literary Competition (Styled Box)
+      \begin{tikzpicture}
+        \node[draw=accentGold, line width=1pt, rounded corners=4pt, fill=bgLight, inner sep=12pt] {
+           \malayalamfont\bfseries\color{primaryBlue}\fontsize{18}{22}\selectfont
+           ഡിസംബർ 14-ന് സാഹിത്യ മത്സരം
+        };
+      \end{tikzpicture}
+      \\[1.8em]
+
+      % Welcome Message (Footer)
+      {\malayalamfont\bfseries\color{textDark}\fontsize{22}{26}\selectfont
+       ഏവർക്കും സ്വാഗതം}
     }
   };
-  
-  % Decorative corner flourishes
-  \draw[accentOrange, line width=1.5pt] 
-    ($(notice.north west)+(0.3cm,-0.3cm)$) -- ($(notice.north west)+(0.6cm,-0.3cm)$) -- 
-    ($(notice.north west)+(0.6cm,-0.6cm)$);
-  \draw[accentOrange, line width=1.5pt] 
-    ($(notice.north east)+(-0.3cm,-0.3cm)$) -- ($(notice.north east)+(-0.6cm,-0.3cm)$) -- 
-    ($(notice.north east)+(-0.6cm,-0.6cm)$);
-  
-  % Multi-color curved decorative lines
-  % Curved line on the left side
-  \draw[accentPurple, line width=2pt, opacity=0.6] 
-    ($(notice.west)+(0.5cm,2cm)$) .. controls ($(notice.west)+(0.8cm,0cm)$) and 
-    ($(notice.west)+(0.6cm,-3cm)$) .. ($(notice.west)+(0.5cm,-5cm)$);
-  \draw[accentGreen, line width=2pt, opacity=0.6] 
-    ($(notice.west)+(0.3cm,1.5cm)$) .. controls ($(notice.west)+(0.6cm,-1cm)$) and 
-    ($(notice.west)+(0.4cm,-4cm)$) .. ($(notice.west)+(0.3cm,-6cm)$);
-  
-  % Curved line on the right side
-  \draw[accentOrange, line width=2pt, opacity=0.6] 
-    ($(notice.east)+(-0.5cm,2cm)$) .. controls ($(notice.east)+(-0.8cm,0cm)$) and 
-    ($(notice.east)+(-0.6cm,-3cm)$) .. ($(notice.east)+(-0.5cm,-5cm)$);
-  \draw[accentGreen, line width=2pt, opacity=0.6] 
-    ($(notice.east)+(-0.3cm,1.5cm)$) .. controls ($(notice.east)+(-0.6cm,-1cm)$) and 
-    ($(notice.east)+(-0.4cm,-4cm)$) .. ($(notice.east)+(-0.3cm,-6cm)$);
-  
-  % Decorative curved lines around content area
-  \draw[accentPurple, line width=1.5pt, opacity=0.5] 
-    ($(notice.north west)+(2cm,-3cm)$) .. controls ($(notice.north west)+(8cm,-4cm)$) and 
-    ($(notice.north west)+(12cm,-3.5cm)$) .. ($(notice.north east)+(-2cm,-3cm)$);
-  \draw[accentOrange, line width=1.5pt, opacity=0.5] 
-    ($(notice.north west)+(2cm,-3.5cm)$) .. controls ($(notice.north west)+(8cm,-4.5cm)$) and 
-    ($(notice.north west)+(12cm,-4cm)$) .. ($(notice.north east)+(-2cm,-3.5cm)$);
-  
-  % Curved lines near bottom
-  \draw[accentGreen, line width=1.5pt, opacity=0.5] 
-    ($(notice.south west)+(2cm,2cm)$) .. controls ($(notice.south west)+(8cm,3cm)$) and 
-    ($(notice.south west)+(12cm,2.5cm)$) .. ($(notice.south east)+(-2cm,2cm)$);
-  \draw[accentPurple, line width=1.5pt, opacity=0.5] 
-    ($(notice.south west)+(2cm,2.5cm)$) .. controls ($(notice.south west)+(8cm,3.5cm)$) and 
-    ($(notice.south west)+(12cm,3cm)$) .. ($(notice.south east)+(-2cm,2.5cm)$);
-  
-  % Fancy bottom decoration - colorful geometric pattern
-  \coordinate (decStart) at ($(notice.south west)+(1cm,0.6cm)$);
-  \coordinate (decEnd) at ($(notice.south east)+(-1cm,0.6cm)$);
-  
-  % Decorative border line with gradient effect
-  \draw[decorationGreen, line width=1.5pt] (decStart) -- (decEnd);
-  
-  % Decorative geometric pattern - colorful diamonds (evenly spaced)
-  \foreach \x in {0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18} {
-    \coordinate (diamondPos) at ($(decStart)+(\x*1cm,0)$);
-    % Alternate colors for visual interest - use simple modulo pattern
-    \pgfmathparse{mod(\x,3)}
-    \ifdim\pgfmathresult pt<0.5pt
-      \def\diaColor{decorationGreen}
-    \else
-      \ifdim\pgfmathresult pt<1.5pt
-        \def\diaColor{accentPurple}
-      \else
-        \def\diaColor{accentOrange}
-      \fi
-    \fi
-    \draw[\diaColor, line width=1pt, fill=\diaColor!30] 
-      ($(diamondPos)+(0,0.15cm)$) -- ($(diamondPos)+(0.1cm,0)$) --
-      ($(diamondPos)+(0,-0.15cm)$) -- ($(diamondPos)+(-0.1cm,0)$) -- cycle;
-  }
+
+  % Footer Decoration (Optional Subtle Elements)
+  \node[anchor=south east, opacity=0.1] at ($(notice.south east)+(-1cm,1cm)$) {
+      \fontsize{40}{40}\selectfont $\star$
+  };
+  \node[anchor=south west, opacity=0.1] at ($(notice.south west)+(1cm,1cm)$) {
+      \fontsize{40}{40}\selectfont $\star$
+  };
 
 \end{tikzpicture}
 
 \end{document}
-
-% Compile with: xelatex assets/posters/anniversary_notice_color.tex
-% This generates a single A5 landscape notice per page with vibrant colors.
-% Use pdfjam to combine two pages into A4: pdfjam --nup 1x2 --a4paper anniversary_notice_color.pdf -o anniversary_notice_color_a4.pdf
-
