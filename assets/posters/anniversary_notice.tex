@@ -170,8 +170,8 @@
   % Decorative border line
   \draw[borderGray, line width=1pt] (decStart) -- (decEnd);
   
-  % Decorative geometric pattern - diamonds
-  \foreach \x in {2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18} {
+  % Decorative geometric pattern - diamonds (evenly spaced)
+  \foreach \x in {0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18} {
     \coordinate (diamondPos) at ($(decStart)+(\x*1cm,0)$);
     \draw[borderGray, line width=0.8pt] 
       ($(diamondPos)+(0,0.15cm)$) -- ($(diamondPos)+(0.1cm,0)$) --
