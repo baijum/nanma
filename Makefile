@@ -3,13 +3,16 @@ POSTER_PDF := assets/posters/countdown_poster.pdf
 NOTICE_TEX := assets/posters/anniversary_notice.tex
 NOTICE_A5_PDF := assets/posters/anniversary_notice.pdf
 NOTICE_A4_PDF := assets/posters/anniversary_notice_a4.pdf
+NOTICE_COLOR_TEX := assets/posters/anniversary_notice_color.tex
+NOTICE_COLOR_A5_PDF := assets/posters/anniversary_notice_color.pdf
+NOTICE_COLOR_A4_PDF := assets/posters/anniversary_notice_color_a4.pdf
 PDFJAM := /Library/TeX/texbin/pdfjam
 ENGINE := xelatex
 ENGINE_FLAGS := -interaction=nonstopmode -halt-on-error
 
-.PHONY: all poster notice notice-a5 notice-a4 clean distclean force-notice force-poster
+.PHONY: all poster notice notice-a5 notice-a4 notice-color notice-color-a5 notice-color-a4 clean distclean force-notice force-poster
 
-all: poster notice-a4
+all: poster notice-a4 notice-color-a4
 
 poster: $(POSTER_PDF)
 
@@ -18,6 +21,12 @@ notice: notice-a4
 notice-a5: $(NOTICE_A5_PDF)
 
 notice-a4: $(NOTICE_A4_PDF)
+
+notice-color: notice-color-a4
+
+notice-color-a5: $(NOTICE_COLOR_A5_PDF)
+
+notice-color-a4: $(NOTICE_COLOR_A4_PDF)
 
 $(POSTER_PDF): $(POSTER_TEX)
 	@echo "Building poster with $(ENGINE)…"
@@ -33,12 +42,21 @@ $(NOTICE_A4_PDF): $(NOTICE_A5_PDF)
 	@echo "Combining two A5 pages into A4 with pdfjam…"
 	$(PDFJAM) --nup 1x2 --a4paper $(NOTICE_A5_PDF) '1,1' -o $@
 
+$(NOTICE_COLOR_A5_PDF): $(NOTICE_COLOR_TEX)
+	@echo "Building A5 color notice with $(ENGINE)…"
+	$(ENGINE) $(ENGINE_FLAGS) -output-directory=$(dir $@) $<
+	$(ENGINE) $(ENGINE_FLAGS) -output-directory=$(dir $@) $<
+
+$(NOTICE_COLOR_A4_PDF): $(NOTICE_COLOR_A5_PDF)
+	@echo "Combining two A5 color pages into A4 with pdfjam…"
+	$(PDFJAM) --nup 1x2 --a4paper $(NOTICE_COLOR_A5_PDF) '1,1' -o $@
+
 clean:
 	@rm -f assets/posters/*.aux assets/posters/*.log assets/posters/*.out assets/posters/*.toc
-	@rm -f $(POSTER_PDF) $(NOTICE_A5_PDF) $(NOTICE_A4_PDF)
+	@rm -f $(POSTER_PDF) $(NOTICE_A5_PDF) $(NOTICE_A4_PDF) $(NOTICE_COLOR_A5_PDF) $(NOTICE_COLOR_A4_PDF)
 
 distclean: clean
-	@rm -f $(POSTER_PDF) $(NOTICE_A5_PDF) $(NOTICE_A4_PDF)
+	@rm -f $(POSTER_PDF) $(NOTICE_A5_PDF) $(NOTICE_A4_PDF) $(NOTICE_COLOR_A5_PDF) $(NOTICE_COLOR_A4_PDF)
 
 force-notice:
 	@rm -f $(NOTICE_A5_PDF) $(NOTICE_A4_PDF)

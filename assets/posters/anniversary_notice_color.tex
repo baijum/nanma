@@ -1,0 +1,247 @@
+\documentclass[12pt,a5paper,landscape]{article}
+% Compile with XeLaTeX. Ensure Malayalam fonts are installed.
+% This generates a single A5 landscape notice per page with vibrant colors.
+
+\usepackage{geometry}
+\geometry{margin=0.5cm}
+
+\usepackage{xcolor}
+% Vibrant colors
+\definecolor{textBlack}{RGB}{20,20,30}
+\definecolor{headerBlue}{RGB}{30,100,180}
+\definecolor{accentRed}{RGB}{200,30,30}
+\definecolor{accentOrange}{RGB}{255,140,0}
+\definecolor{accentGreen}{RGB}{50,180,80}
+\definecolor{accentPurple}{RGB}{150,50,200}
+\definecolor{lightBlue}{RGB}{230,240,255}
+\definecolor{lightOrange}{RGB}{255,245,230}
+\definecolor{borderBlue}{RGB}{50,120,200}
+\definecolor{decorationGreen}{RGB}{60,200,100}
+\definecolor{decorationPurple}{RGB}{180,80,220}
+\definecolor{titleColor}{RGB}{0,0,0}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{malayalam}
+\setotherlanguage{english}
+
+% Malayalam font selection with fallbacks
+\IfFontExistsTF{Noto Sans Malayalam}{
+  \newfontfamily\malayalamfont[Script=Malayalam]{Noto Sans Malayalam}
+  \newfontfamily\malayalamfontsf[Script=Malayalam]{Noto Sans Malayalam}
+}{
+  \IfFontExistsTF{Rachana}{
+    \newfontfamily\malayalamfont[Script=Malayalam]{Rachana}
+    \newfontfamily\malayalamfontsf[Script=Malayalam]{Rachana}
+  }{
+    \IfFontExistsTF{Malayalam Sangam MN}{
+      \newfontfamily\malayalamfont{Malayalam Sangam MN}
+      \newfontfamily\malayalamfontsf{Malayalam Sangam MN}
+    }{
+      \IfFontExistsTF{Malayalam MN}{
+        \newfontfamily\malayalamfont{Malayalam MN}
+        \newfontfamily\malayalamfontsf{Malayalam MN}
+      }{
+        \IfFontExistsTF{.SF Malayalam}{
+          \newfontfamily\malayalamfont{.SF Malayalam}
+          \newfontfamily\malayalamfontsf{.SF Malayalam}
+        }{
+          \newfontfamily\malayalamfont{Arial Unicode MS}
+          \newfontfamily\malayalamfontsf{Arial Unicode MS}
+        }
+      }
+    }
+  }
+}
+
+% Suruma font for highlighted text (with fallbacks)
+\IfFontExistsTF{Suruma}{
+  \newfontfamily\surumafont[Script=Malayalam]{Suruma}
+}{
+  \IfFontExistsTF{Malayalam Sangam MN}{
+    \newfontfamily\surumafont{Malayalam Sangam MN}
+  }{
+    \IfFontExistsTF{Malayalam MN}{
+      \newfontfamily\surumafont{Malayalam MN}
+    }{
+      % Fallback to bold version of regular Malayalam font
+      \let\surumafont\malayalamfont
+    }
+  }
+}
+
+% Latin sans font selection with fallback
+\IfFontExistsTF{TeX Gyre Heros}{
+  \newfontfamily\englishfont{TeX Gyre Heros}
+  \setsansfont{TeX Gyre Heros}
+}{
+  \IfFontExistsTF{Helvetica Neue}{
+    \newfontfamily\englishfont{Helvetica Neue}
+    \setsansfont{Helvetica Neue}
+  }{
+    \newfontfamily\englishfont{Arial}
+    \setsansfont{Arial}
+  }
+}
+
+\usepackage{graphicx}
+
+\usepackage{tikz}
+\usetikzlibrary{calc, shadows.blur, backgrounds, decorations.text}
+
+\pagestyle{empty}
+
+\begin{document}
+
+% A5 landscape: 21cm × 14.8cm
+% Single notice per page
+
+% Background with gradient-like effect
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[color=lightBlue] (current page.south west) rectangle (current page.north east);
+  \fill[color=lightOrange] (current page.south west) rectangle ($(current page.north east)+(0,-7cm)$);
+\end{tikzpicture}
+
+\begin{tikzpicture}[remember picture, overlay]
+
+  % A5 landscape notice
+  \node[anchor=center, inner sep=0pt,
+        fill=white, minimum width=20cm, minimum height=14.5cm,
+        rounded corners=8pt, blur shadow={shadow blur steps=8, shadow xshift=0.2cm, shadow yshift=-0.2cm, shadow opacity=0.3}]
+        (notice) at (current page.center) {};
+  
+  % Notice border with vibrant color
+  \draw[rounded corners=8pt, borderBlue, line width=3pt] 
+        (notice.north west) rectangle (notice.south east);
+  
+  % Notice header decoration with vibrant blue
+  \fill[rounded corners=8pt, headerBlue] 
+        (notice.north west) rectangle ($(notice.north east)+(0,-2.2cm)$);
+  \draw[rounded corners=8pt, borderBlue, line width=2pt] 
+        (notice.north west) -- ($(notice.north west)+(0,-2.2cm)$) -- 
+        ($(notice.north east)+(0,-2.2cm)$) -- (notice.north east);
+  
+  % Decorative corner elements in header
+  \draw[white!70, line width=1.5pt] 
+    ($(notice.north west)+(0.5cm,-0.3cm)$) -- ($(notice.north west)+(0.5cm,-0.6cm)$) -- 
+    ($(notice.north west)+(0.2cm,-0.6cm)$);
+  \draw[white!70, line width=1.5pt] 
+    ($(notice.north east)+(-0.5cm,-0.3cm)$) -- ($(notice.north east)+(-0.5cm,-0.6cm)$) -- 
+    ($(notice.north east)+(-0.2cm,-0.6cm)$);
+  
+  % Decorative wavy line under header
+  \draw[white!50, line width=1pt] 
+    ($(notice.north west)+(0.5cm,-2.1cm)$) .. controls ($(notice.north west)+(5cm,-2.3cm)$) and 
+    ($(notice.north west)+(10cm,-2.1cm)$) .. ($(notice.north west)+(15cm,-2.3cm)$) .. 
+    controls ($(notice.north west)+(18cm,-2.1cm)$) .. ($(notice.north east)+(-0.5cm,-2.1cm)$);
+  
+  % Registration number (top-right) - white text on blue
+  \node[anchor=north east, inner sep=0.4cm, align=right, text=white]
+        at ($(notice.north east)+(-0.2cm,-0.2cm)$) {
+    {\englishfont\fontsize{8}{10}\selectfont
+     (REG NO: KKD/CA/798/2017)}
+  };
+
+  % Notice content
+  \node[anchor=north, inner sep=0.6cm, align=center, text=textBlack]
+        at ($(notice.north)+(0,-0.1cm)$) {
+    \parbox{18.8cm}{\centering
+      % Association name with logo
+      \begin{tabular}[b]{@{}c@{\hspace{0.4cm}}c@{}}
+        \includegraphics[width=2cm]{assets/posters/logo.jpg} &
+        \raisebox{2em}{\malayalamfont\bfseries\fontsize{24}{28}\selectfont\color{white}
+         നന്മ റസിഡന്റ്സ് അസോസിയേഷൻ}
+      \end{tabular}\\[0.6em]
+      
+      % Decorative stars around title
+      {\color{accentOrange}$\star$} \hspace{0.3cm}
+      % Anniversary title with vibrant color
+      {\malayalamfont\bfseries\fontsize{30}{34}\selectfont\color{titleColor}
+       8-ാം വാർഷികാഘോഷം}
+      \hspace{0.3cm} {\color{accentOrange}$\star$}
+      \\[1.2em]
+      
+      % Decorative separator after title with colorful elements
+      {\color{accentOrange}\rule{3cm}{0.8pt}} \hspace{0.2cm}
+      {\color{accentOrange}$\bullet$} \hspace{0.1cm}
+      {\color{accentGreen}$\bullet$} \hspace{0.2cm}
+      {\color{accentOrange}\rule{3cm}{0.8pt}}
+      \\[0.8em]
+      
+      {\malayalamfont\fontsize{17}{21}\selectfont\color{textBlack}
+       2025 ഡിസം: 27 ശനി രാവിലെ 9 മുതൽ രാത്രി 10 വരെ}\\[1em]
+      
+      % Place
+      {\malayalamfont\fontsize{17}{21}\selectfont\color{textBlack}
+       സ്ഥലം: പാറക്കോട്ട്പറമ്പ്}\\[1.2em]
+      
+      % Decorative separator before description with colorful pattern
+      {\color{accentGreen}$\bullet$} \hspace{0.15cm}
+      {\color{accentGreen}$\bullet$} \hspace{0.15cm}
+      {\color{accentGreen}$\bullet$} \hspace{0.15cm}
+      {\color{accentGreen}$\bullet$} \hspace{0.15cm}
+      {\color{accentGreen}$\bullet$} \hspace{0.15cm}
+      {\color{accentGreen}$\bullet$} \hspace{0.15cm}
+      {\color{accentGreen}$\bullet$}
+      \\[0.8em]
+      
+      % Description
+      {\malayalamfont\fontsize{16}{20}\selectfont\color{textBlack}
+       വിവിധ മേഖലകളിൽ കഴിവ് തെളിയിച്ചവർക്ക് അനുമോദനം \\കലാ കായിക വിനോദ പരിപാടികൾ}\\[1.2em]
+      
+      % Literary competition with colorful dotted border
+      \tikz[baseline=(text.base)] \node[draw=accentPurple, dotted, line width=2pt, inner sep=0.5em, rounded corners=4pt] (text) {
+        {\malayalamfont\itshape\fontsize{20}{24}\selectfont\color{accentPurple}
+         ഡിസംബർ 14 ന് സാഹിത്യ മത്സരം}
+      };\\[1.2em]
+      
+      % Welcome message with vibrant color and decorative frame
+      \tikz[baseline=(welcome.base)] \node[draw=accentOrange, line width=2pt, rounded corners=6pt, inner sep=0.4em, fill=accentOrange!10] (welcome) {
+        {\malayalamfont\bfseries\fontsize{24}{28}\selectfont\color{accentOrange}
+         ഏവർക്കും സ്വാഗതം}
+      };
+    }
+  };
+  
+  % Decorative corner flourishes
+  \draw[accentOrange, line width=1.5pt] 
+    ($(notice.north west)+(0.3cm,-0.3cm)$) -- ($(notice.north west)+(0.6cm,-0.3cm)$) -- 
+    ($(notice.north west)+(0.6cm,-0.6cm)$);
+  \draw[accentOrange, line width=1.5pt] 
+    ($(notice.north east)+(-0.3cm,-0.3cm)$) -- ($(notice.north east)+(-0.6cm,-0.3cm)$) -- 
+    ($(notice.north east)+(-0.6cm,-0.6cm)$);
+  
+  % Fancy bottom decoration - colorful geometric pattern
+  \coordinate (decStart) at ($(notice.south west)+(1cm,0.6cm)$);
+  \coordinate (decEnd) at ($(notice.south east)+(-1cm,0.6cm)$);
+  
+  % Decorative border line with gradient effect
+  \draw[decorationGreen, line width=1.5pt] (decStart) -- (decEnd);
+  
+  % Decorative geometric pattern - colorful diamonds (evenly spaced)
+  \foreach \x in {0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18} {
+    \coordinate (diamondPos) at ($(decStart)+(\x*1cm,0)$);
+    % Alternate colors for visual interest - use simple modulo pattern
+    \pgfmathparse{mod(\x,3)}
+    \ifdim\pgfmathresult pt<0.5pt
+      \def\diaColor{decorationGreen}
+    \else
+      \ifdim\pgfmathresult pt<1.5pt
+        \def\diaColor{accentPurple}
+      \else
+        \def\diaColor{accentOrange}
+      \fi
+    \fi
+    \draw[\diaColor, line width=1pt, fill=\diaColor!30] 
+      ($(diamondPos)+(0,0.15cm)$) -- ($(diamondPos)+(0.1cm,0)$) --
+      ($(diamondPos)+(0,-0.15cm)$) -- ($(diamondPos)+(-0.1cm,0)$) -- cycle;
+  }
+
+\end{tikzpicture}
+
+\end{document}
+
+% Compile with: xelatex assets/posters/anniversary_notice_color.tex
+% This generates a single A5 landscape notice per page with vibrant colors.
+% Use pdfjam to combine two pages into A4: pdfjam --nup 1x2 --a4paper anniversary_notice_color.pdf -o anniversary_notice_color_a4.pdf
+
