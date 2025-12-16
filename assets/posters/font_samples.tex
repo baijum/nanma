@@ -1,0 +1,87 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{geometry}
+\geometry{margin=2cm}
+\usepackage{xcolor}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{malayalam}
+
+% Sample text
+\newcommand{\sampletext}{%
+നന്മ റസിഡന്റ്സ് അസോസിയേഷൻ 8-ാം വാർഷികാഘോഷം \\
+2025 ഡിസംബർ 27 ശനി രാവിലെ 9 മുതൽ രാത്രി 10 വരെ \\
+സ്ഥലം: പാറക്കോട്ട്പറമ്പ് \\
+വിവിധ മേഖലകളിൽ കഴിവ് തെളിയിച്ചവർക്ക് അനുമോദനം \\
+കലാ കായിക വിനോദ പരിപാടികൾ \\
+ഡിസംബർ 14-ന് സാഹിത്യ മത്സരം \\
+ഏവർക്കും സ്വാഗതം%
+}
+
+% 1. Noto Sans Malayalam
+\newfontfamily\notosans[
+    Script=Malayalam,
+    Path = /Users/bmuthuka/baijum/nanma/assets/fonts/,
+    UprightFont = NotoSansMalayalam-Regular.ttf,
+    BoldFont = NotoSansMalayalam-Bold.ttf
+]{NotoSansMalayalam}
+
+% 2. Manjari
+\newfontfamily\manjari[
+    Script=Malayalam,
+    Path = /Users/bmuthuka/baijum/nanma/assets/fonts/,
+    UprightFont = Manjari-Regular.otf
+]{Manjari}
+
+% 3. Gayathri
+\newfontfamily\gayathri[
+    Script=Malayalam,
+    Path = /Users/bmuthuka/baijum/nanma/assets/fonts/,
+    UprightFont = Gayathri-Regular.ttf
+]{Gayathri}
+
+% 4. Chilanka
+\newfontfamily\chilanka[
+    Script=Malayalam,
+    Path = /Users/bmuthuka/baijum/nanma/assets/fonts/,
+    UprightFont = Chilanka-Regular.ttf
+]{Chilanka}
+
+\pagestyle{empty}
+
+\begin{document}
+
+\section*{Malayalam Font Samples}
+\noindent \textit{Sample text from anniversary notice}
+
+\vspace{1em}
+
+\subsection*{1. Noto Sans Malayalam (Modern Sans-Serif)}
+{\notosans\fontsize{14}{18}\selectfont
+\sampletext
+}
+
+\vspace{1.5em}
+
+\subsection*{2. Manjari (Rounded Sans-Serif)}
+{\manjari\fontsize{14}{18}\selectfont
+\sampletext
+}
+
+\vspace{1.5em}
+
+\subsection*{3. Gayathri (Smooth Sans-Serif)}
+{\gayathri\fontsize{14}{18}\selectfont
+\sampletext
+}
+
+\vspace{1.5em}
+
+\subsection*{4. Chilanka (Handwriting/Playful)}
+{\chilanka\fontsize{14}{18}\selectfont
+\sampletext
+}
+
+\vspace{2cm}
+\noindent \textbf{Note:} All fonts are loaded from local \texttt{assets/fonts/} directory.
+
+\end{document}

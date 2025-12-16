@@ -18,36 +18,29 @@
 \setmainlanguage{malayalam}
 \setotherlanguage{english}
 
-% Malayalam font selection with fallbacks
-\IfFontExistsTF{Noto Sans Malayalam}{
-  \newfontfamily\malayalamfont[Script=Malayalam]{Noto Sans Malayalam}
-  \newfontfamily\malayalamfontsf[Script=Malayalam]{Noto Sans Malayalam}
-}{
-  \IfFontExistsTF{Rachana}{
-    \newfontfamily\malayalamfont[Script=Malayalam]{Rachana}
-    \newfontfamily\malayalamfontsf[Script=Malayalam]{Rachana}
-  }{
-    \IfFontExistsTF{Malayalam Sangam MN}{
-      \newfontfamily\malayalamfont{Malayalam Sangam MN}
-      \newfontfamily\malayalamfontsf{Malayalam Sangam MN}
-    }{
-      \IfFontExistsTF{Malayalam MN}{
-        \newfontfamily\malayalamfont{Malayalam MN}
-        \newfontfamily\malayalamfontsf{Malayalam MN}
-      }{
-        \IfFontExistsTF{.SF Malayalam}{
-          \newfontfamily\malayalamfont{.SF Malayalam}
-          \newfontfamily\malayalamfontsf{.SF Malayalam}
-        }{
-          \newfontfamily\malayalamfont{Arial Unicode MS}
-          \newfontfamily\malayalamfontsf{Arial Unicode MS}
-        }
-      }
-    }
-  }
-}
+% Local Malayalam font selection
+% Uses fonts from assets/fonts/
 
-% Latin sans font selection with fallback
+\newfontfamily\malayalamfont[
+    Script=Malayalam,
+    Path = /Users/bmuthuka/baijum/nanma/assets/fonts/,
+    UprightFont = NotoSansMalayalam-Regular.ttf,
+    BoldFont = NotoSansMalayalam-Bold.ttf,
+    AutoFakeSlant = 0.15
+]{NotoSansMalayalam}
+
+\newfontfamily\malayalamfontsf[
+    Script=Malayalam,
+    Path = /Users/bmuthuka/baijum/nanma/assets/fonts/,
+    UprightFont = NotoSansMalayalam-Regular.ttf,
+    BoldFont = NotoSansMalayalam-Bold.ttf,
+    AutoFakeSlant = 0.15
+]{NotoSansMalayalam}
+
+% Fallback to Malayalam Sangam if Noto is missing (or user wants to switch manually)
+% But Noto is now primary and local.
+
+% Latin sans font selection (System fallback)
 \IfFontExistsTF{TeX Gyre Heros}{
   \newfontfamily\englishfont{TeX Gyre Heros}
   \setsansfont{TeX Gyre Heros}
