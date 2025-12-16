@@ -1,0 +1,252 @@
+\documentclass[12pt,a5paper,landscape]{article}
+% Compile with XeLaTeX. Ensure Malayalam fonts are installed.
+% Output: 2-page A5 landscape PDF (Front + Back) suitable for duplex printing.
+% Duplex print tip (landscape): flip on SHORT edge.
+%
+% Compile with (outputs PDF into assets/posters/):
+%   xelatex -output-directory assets/posters assets/posters/anniversary_notice_2sides.tex
+%
+% Optional A4 imposition (two A5 per A4 page):
+%   pdfjam --nup 1x2 --a4paper assets/posters/anniversary_notice_2sides.pdf -o assets/posters/anniversary_notice_2sides_a4.pdf
+
+\usepackage{geometry}
+\geometry{margin=0.5cm}
+
+\usepackage{xcolor}
+% Black and white colors (gray allowed)
+\definecolor{textBlack}{gray}{0}
+\definecolor{textGray}{gray}{0.3}
+\definecolor{borderGray}{gray}{0.5}
+\definecolor{lightGray}{gray}{0.9}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{malayalam}
+\setotherlanguage{english}
+
+% Malayalam font selection with fallbacks
+\IfFontExistsTF{Noto Sans Malayalam}{
+  \newfontfamily\malayalamfont[Script=Malayalam]{Noto Sans Malayalam}
+  \newfontfamily\malayalamfontsf[Script=Malayalam]{Noto Sans Malayalam}
+}{
+  \IfFontExistsTF{Rachana}{
+    \newfontfamily\malayalamfont[Script=Malayalam]{Rachana}
+    \newfontfamily\malayalamfontsf[Script=Malayalam]{Rachana}
+  }{
+    \IfFontExistsTF{Malayalam Sangam MN}{
+      \newfontfamily\malayalamfont{Malayalam Sangam MN}
+      \newfontfamily\malayalamfontsf{Malayalam Sangam MN}
+    }{
+      \IfFontExistsTF{Malayalam MN}{
+        \newfontfamily\malayalamfont{Malayalam MN}
+        \newfontfamily\malayalamfontsf{Malayalam MN}
+      }{
+        \IfFontExistsTF{.SF Malayalam}{
+          \newfontfamily\malayalamfont{.SF Malayalam}
+          \newfontfamily\malayalamfontsf{.SF Malayalam}
+        }{
+          \newfontfamily\malayalamfont{Arial Unicode MS}
+          \newfontfamily\malayalamfontsf{Arial Unicode MS}
+        }
+      }
+    }
+  }
+}
+
+% Suruma font for highlighted text (with fallbacks)
+\IfFontExistsTF{Suruma}{
+  \newfontfamily\surumafont[Script=Malayalam]{Suruma}
+}{
+  \IfFontExistsTF{Malayalam Sangam MN}{
+    \newfontfamily\surumafont{Malayalam Sangam MN}
+  }{
+    \IfFontExistsTF{Malayalam MN}{
+      \newfontfamily\surumafont{Malayalam MN}
+    }{
+      % Fallback to bold version of regular Malayalam font
+      \let\surumafont\malayalamfont
+    }
+  }
+}
+
+% Latin sans font selection with fallback
+\IfFontExistsTF{TeX Gyre Heros}{
+  \newfontfamily\englishfont{TeX Gyre Heros}
+  \setsansfont{TeX Gyre Heros}
+}{
+  \IfFontExistsTF{Helvetica Neue}{
+    \newfontfamily\englishfont{Helvetica Neue}
+    \setsansfont{Helvetica Neue}
+  }{
+    \newfontfamily\englishfont{Arial}
+    \setsansfont{Arial}
+  }
+}
+
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{calc, shadows.blur, backgrounds, decorations.text}
+
+\pagestyle{empty}
+
+% Reusable page frame. Pass page body as #1.
+\newcommand{\NanmaNoticePage}[1]{%
+  % Background
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[color=lightGray] (current page.south west) rectangle (current page.north east);
+  \end{tikzpicture}
+
+  \begin{tikzpicture}[remember picture, overlay]
+    % A5 landscape notice frame
+    \node[anchor=center, inner sep=0pt,
+          fill=white, minimum width=20cm, minimum height=14.5cm,
+          rounded corners=8pt, blur shadow={shadow blur steps=8, shadow xshift=0.2cm, shadow yshift=-0.2cm}]
+          (notice) at (current page.center) {};
+
+    % Border
+    \draw[rounded corners=8pt, borderGray, line width=2pt]
+          (notice.north west) rectangle (notice.south east);
+
+    % Header decoration
+    \fill[rounded corners=8pt, lightGray]
+          (notice.north west) rectangle ($(notice.north east)+(0,-2.2cm)$);
+    \draw[rounded corners=8pt, borderGray, line width=1pt]
+          (notice.north west) -- ($(notice.north west)+(0,-2.2cm)$) --
+          ($(notice.north east)+(0,-2.2cm)$) -- (notice.north east);
+
+    % Registration number (top-right)
+    \node[anchor=north east, inner sep=0.4cm, align=right, text=textBlack]
+          at ($(notice.north east)+(-0.2cm,-0.2cm)$) {
+      {\englishfont\fontsize{8}{10}\selectfont (REG NO: KKD/CA/798/2017)}
+    };
+
+    % Body
+    \node[anchor=north, inner sep=0.6cm, align=center, text=textBlack]
+          at ($(notice.north)+(0,-0.1cm)$) {#1};
+
+    % Bottom decoration
+    \coordinate (decStart) at ($(notice.south west)+(1cm,1cm)$);
+    \coordinate (decEnd) at ($(notice.south east)+(-1cm,1cm)$);
+    \draw[borderGray, line width=1pt] (decStart) -- (decEnd);
+    \foreach \x in {0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18} {
+      \coordinate (diamondPos) at ($(decStart)+(\x*1cm,0)$);
+      \draw[borderGray, line width=0.8pt]
+        ($(diamondPos)+(0,0.15cm)$) -- ($(diamondPos)+(0.1cm,0)$) --
+        ($(diamondPos)+(0,-0.15cm)$) -- ($(diamondPos)+(-0.1cm,0)$) -- cycle;
+    }
+  \end{tikzpicture}%
+}
+
+\begin{document}
+
+% -------------------------
+% FRONT SIDE (similar to existing notice)
+% -------------------------
+\NanmaNoticePage{%
+  \parbox{18.8cm}{\centering
+    % Association name with logo
+    \begin{tabular}[b]{@{}c@{\hspace{0.4cm}}c@{}}
+      \includegraphics[width=2cm]{assets/posters/logo.jpg} &
+      \raisebox{2em}{\malayalamfont\bfseries\fontsize{24}{28}\selectfont
+        നന്മ റസിഡന്റ്സ് അസോസിയേഷൻ}
+    \end{tabular}\\[0.6em]
+
+    % Anniversary title
+    {\malayalamfont\bfseries\fontsize{30}{34}\selectfont
+      8-ാം വാർഷികാഘോഷം}\\[1.2em]
+
+    % Decorative separator after title
+    \rule{8cm}{0.4pt}\\[0.8em]
+
+    % Date / Time (edit as needed)
+    {\malayalamfont\fontsize{17}{21}\selectfont
+      2025 ഡിസം: 27 ശനി രാവിലെ 9 മുതൽ രാത്രി 10 വരെ}\\[1em]
+
+    % Place (edit as needed)
+    {\malayalamfont\fontsize{17}{21}\selectfont
+      സ്ഥലം: പാറക്കോട്ട്പറമ്പ്}\\[1.2em]
+
+    % Decorative separator before description
+    \rule{6cm}{0.3pt}\\[0.8em]
+
+    % Description (edit as needed)
+    {\malayalamfont\fontsize{16}{20}\selectfont
+      വിവിധ മേഖലകളിൽ കഴിവ് തെളിയിച്ചവർക്ക് അനുമോദനം \\
+      കലാ കായിക വിനോദ പരിപാടികൾ}\\[1.2em]
+
+    % Highlight / announcement (edit as needed)
+    \tikz[baseline=(text.base)] \node[draw=textBlack, dotted, line width=1.5pt, inner sep=0.5em, rounded corners=4pt] (text) {
+      {\malayalamfont\itshape\fontsize{20}{24}\selectfont
+        ഡിസംബർ 14 ന് സാഹിത്യ മത്സരം}
+    };\\[1.2em]
+
+    % Welcome message
+    {\malayalamfont\bfseries\fontsize{24}{28}\selectfont
+      ഏവർക്കും സ്വാഗതം}
+  }%
+}
+
+\newpage
+
+% -------------------------
+% BACK SIDE (program details)
+% -------------------------
+\NanmaNoticePage{%
+  \parbox{18.8cm}{\centering
+    % Header with logo + program title
+    \begin{tabular}[b]{@{}c@{\hspace{0.4cm}}c@{}}
+      \includegraphics[width=1.6cm]{assets/posters/logo.jpg} &
+      \raisebox{1.2em}{\malayalamfont\bfseries\fontsize{22}{26}\selectfont
+        പരിപാടി ക്രമം}
+    \end{tabular}\\[0.4em]
+
+    {\malayalamfont\fontsize{14}{18}\selectfont
+      (സമയം/പരിപാടികൾ — ആവശ്യത്തിന് തിരുത്തുക)}\\[0.9em]
+
+    % Program table
+    \renewcommand{\arraystretch}{1.25}%
+    \setlength{\tabcolsep}{6pt}%
+    \begin{tabular}{|p{3.2cm}|p{14.6cm}|}
+      \hline
+      {\malayalamfont\bfseries\fontsize{14}{18}\selectfont സമയം} &
+      {\malayalamfont\bfseries\fontsize{14}{18}\selectfont പരിപാടി} \\
+      \hline
+      {\englishfont\fontsize{12}{14}\selectfont 09:00} &
+      {\malayalamfont\fontsize{14}{18}\selectfont രജിസ്ട്രേഷൻ / സ്വാഗതം / പ്രഭാതഭക്ഷണം} \\
+      \hline
+      {\englishfont\fontsize{12}{14}\selectfont 10:00} &
+      {\malayalamfont\fontsize{14}{18}\selectfont ഉദ്ഘാടന സമ്മേളനം} \\
+      \hline
+      {\englishfont\fontsize{12}{14}\selectfont 10:45} &
+      {\malayalamfont\fontsize{14}{18}\selectfont കുട്ടികളുടെ പരിപാടികൾ (പാട്ട്/നൃത്തം/കളികൾ)} \\
+      \hline
+      {\englishfont\fontsize{12}{14}\selectfont 12:30} &
+      {\malayalamfont\fontsize{14}{18}\selectfont അനുമോദന ചടങ്ങ് / അവാർഡ് വിതരണം} \\
+      \hline
+      {\englishfont\fontsize{12}{14}\selectfont 13:30} &
+      {\malayalamfont\fontsize{14}{18}\selectfont ഉച്ചഭക്ഷണ ഇടവേള} \\
+      \hline
+      {\englishfont\fontsize{12}{14}\selectfont 15:00} &
+      {\malayalamfont\fontsize{14}{18}\selectfont കലാ/കായിക വിനോദ പരിപാടികൾ} \\
+      \hline
+      {\englishfont\fontsize{12}{14}\selectfont 18:00} &
+      {\malayalamfont\fontsize{14}{18}\selectfont സാംസ്കാരിക സന്ധ്യ} \\
+      \hline
+      {\englishfont\fontsize{12}{14}\selectfont 21:30} &
+      {\malayalamfont\fontsize{14}{18}\selectfont സമാപന സമ്മേളനം} \\
+      \hline
+    \end{tabular}
+
+    \vspace{0.9em}
+    % Notes box
+    \tikz \node[draw=borderGray, line width=1pt, rounded corners=4pt, inner sep=0.6em, align=left, text width=17.4cm] {
+      {\malayalamfont\fontsize{13}{17}\selectfont
+        \textbf{കുറിപ്പ്:} പരിപാടികളുടെ സമയം സാഹചര്യാനുസരണം മാറ്റം വരാം.\par
+        \textbf{ബന്ധപ്പെടുക:} (ഇവിടെ പേര്/ഫോൺ നമ്പർ ചേർക്കുക)}
+    };
+  }%
+}
+
+\end{document}
+
+
