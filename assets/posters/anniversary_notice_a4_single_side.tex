@@ -64,6 +64,14 @@
   }
 }
 
+% Nupuram font for letter/formal text (from local files)
+\newfontfamily\rachanafont[
+  Path=assets/fonts/,
+  Script=Malayalam,
+  UprightFont=Nupuram-Regular.ttf,
+  BoldFont=Nupuram-Bold.ttf
+]{Nupuram}
+
 % Latin sans font selection with fallback
 \IfFontExistsTF{TeX Gyre Heros}{
   \newfontfamily\englishfont{TeX Gyre Heros}
@@ -216,6 +224,78 @@
       \malayalamfont\bfseries\fontsize{22}{26}\selectfont
       മണാശ്ശേരി
     };
+
+\end{tikzpicture}
+
+% ============================================================
+% PAGE 2: INVITATION LETTER
+% ============================================================
+\newpage
+
+\begin{tikzpicture}[remember picture, overlay]
+  % Page background - warm gradient (matching page 1)
+  \shade[top color=orange!70, bottom color=yellow!50] 
+        (current page.south west) rectangle (current page.north east);
+
+  % Semi-transparent white frame
+  \node[anchor=center, inner sep=0pt,
+        fill=white, fill opacity=0.90, minimum width=20cm, minimum height=28.7cm]
+        (frame) at (current page.center) {};
+
+  % Content
+  \node[anchor=north, inner sep=1cm, align=left, text=textBlack]
+        at ($(frame.north)+(0,1.3cm)$) {
+    \parbox{17.5cm}{
+      % --- Header with place and date (right-aligned) ---
+      \begin{flushright}
+        {\rachanafont\fontsize{12}{16}\selectfont മണാശ്ശേരി}\\
+        {\rachanafont\fontsize{12}{16}\selectfont 22.12.2025}
+      \end{flushright}
+      \vspace{0.5em}
+      
+      % --- Salutation ---
+      {\rachanafont\fontsize{12}{16}\selectfont മാന്യരെ,}\\[1em]
+      
+      % --- Main content ---
+      {\rachanafont\fontsize{11}{17}\selectfont
+      നന്മ റസിഡന്റ്സ് അസോസിയേഷന്റെ എട്ടാം വാർഷികം 2025 ഡിസംബർ 27-ന് ശനിയാഴ്ച രാവിലെ 9 മണി മുതൽ നന്മ പരിസരത്ത് (പാറക്കോട്ട്പറമ്പ്) നടക്കുകയാണ്. 24.12.2017-ന് ഉദ്ഘാടനം ചെയ്ത് പ്രവർത്തനം ആരംഭിച്ച നന്മ റസിഡന്റ്സ് അസോസിയേഷൻ എട്ട് വർഷം പിന്നിടുകയാണ്. 50-ൽ പരം കുടുംബങ്ങൾ ഉൾക്കൊള്ളുന്ന ഈ കൂട്ടായ്മയ്ക്ക് ഇതിനകം ഒട്ടേറെ മികവാർന്ന പ്രവർത്തനങ്ങൾ പ്രദേശത്ത് നടത്താൻ കഴിഞ്ഞിട്ടുണ്ട്.
+      }\\[0.8em]
+      
+      {\rachanafont\fontsize{11}{17}\selectfont
+      എട്ട് വർഷ കാലയളവിനുള്ളിൽ തന്നെ ഈ നാടിന്റെ സ്പന്ദനങ്ങൾ ജനങ്ങളിലെത്തിക്കുന്നതിനുള്ള പ്രവർത്തനങ്ങൾ, റോഡ്, തോട് ശുചീകരണങ്ങൾ, കലാ-കായിക-വിദ്യാഭ്യാസ പ്രവർത്തനങ്ങൾ, മെഡിക്കൽ ക്യാമ്പുകൾ, ബോധവത്കരണ ക്ലാസ്സുകൾ, പ്രളയ-കോവിഡ് കാലങ്ങളിൽ വീടുകളിൽ സഹായമെത്തിക്കൽ, പച്ചക്കറി കിറ്റ് വിതരണം, വിനോദയാത്രകൾ, പ്രതിഭകളെ ആദരിക്കൽ, ചികിത്സാ ധനസഹായ വിതരണം, സർക്കാർ-തദേശ സ്വയംഭരണസ്ഥാപനങ്ങളുമായി സഹകരിച്ചുള്ള പ്രവർത്തനങ്ങൾ ഇങ്ങനെ ഒട്ടേറെ പ്രവർത്തനങ്ങൾ നടത്താൻ നമുക്ക് കഴിഞ്ഞിട്ടുണ്ട്.
+      }\\[0.8em]
+      
+      {\rachanafont\fontsize{11}{17}\selectfont
+      ആധുനികസമൂഹം പുരോഗതിയിലേക്ക് മുന്നേറുമ്പോഴും ഇതിനെയെല്ലാം പിന്തോട്ടിക്കുന്ന രീതിയിലുള്ള ലഹരി മാഫിയ പ്രവർത്തനങ്ങൾ, വർഗീയ-അന്ധവിശ്വാസ-ആഭിചാര പ്രവർത്തനങ്ങൾ എന്നിവ നമുക്കുചുറ്റും നടമാടുന്നുണ്ട്. ഇവയെല്ലാം തരണം ചെയ്ത് നമുക്കും ഭാവിതലമുറക്കും നന്മ ഉണ്ടാകുന്ന പ്രവർത്തനങ്ങൾ കാഴ്ചവെക്കുന്നതിനും സാമൂഹ്യപ്രതിബദ്ധതയുള്ള ഒരു പുതിയ തലമുറയെ സൃഷ്ടിക്കുന്നതിനും അപസ്വരങ്ങൾ ഇല്ലാതെ ഈ കൂട്ടായ്മ കൂടുതൽ കരുത്തോടെ മുന്നോട്ടുകൊണ്ടു പോകുന്നതിനും നമുക്ക് കഴിയണം.
+      }\\[0.8em]
+      
+      {\rachanafont\fontsize{11}{17}\selectfont
+      27.12.2025-ന് ശനിയാഴ്ച രാവിലെ 10 മണിക്ക് പാറക്കോട്ട്പറമ്പിൽ പ്രത്യേകം തയ്യാറാക്കിയ വേദിയിൽ എട്ടാം വാർഷികാഘോഷം തിരുവമ്പാടി നിയമസഭാമണ്ഡലം ബഹു. എം.എൽ.എ {\bfseries ശ്രീ. ലിന്റോ ജോസഫ്} ഉദ്ഘാടനം ചെയ്യും. മുക്കം മുനിസിപ്പാലിറ്റി 25-ാം വാർഡ് ബഹു. കൗൺസിലർ {\bfseries ശ്രീമതി. ബിന്ദു കെ. പി.} മുഖ്യാതിഥിയായിരിക്കും. ഈ ചടങ്ങിൽ വച്ച് നന്മ കുടുംബത്തിലെ പ്രതിഭകളെ അനുമോദിക്കുന്നതായിരിക്കും.
+      }\\[0.8em]
+      
+      {\rachanafont\fontsize{11}{17}\selectfont
+      കായിക പരിപാടികൾ ഉദ്ഘാടനത്തിന് മുൻപ് 9 മണിക്ക് തന്നെ തുടങ്ങി, ഉദ്ഘാടന ചടങ്ങിനുശേഷം തുടരുന്നതായിരിക്കും, വൈകുന്നേരം 6 മണി മുതൽ നന്മ കുടുംബങ്ങളിലെ കലാകാരൻമാർ ഒരുക്കുന്ന കലാവിരുന്നും ഉണ്ടായിരിക്കുന്നതാണ്. പ്രസ്തുത പരിപാടിയിലേക്ക് സാദരം ക്ഷണിക്കുന്നു.
+      }\\[2em]
+      
+      % --- Closing ---
+      \begin{center}
+        {\rachanafont\fontsize{12}{16}\selectfont സ്നേഹപൂർവം}
+      \end{center}
+    
+      % --- Signature ---
+      \begin{flushright}
+        {\rachanafont\bfseries\fontsize{12}{16}\selectfont ബൈജു മുതുകാടൻ}\\
+        {\rachanafont\fontsize{11}{14}\selectfont ജനറൽ കൺവീനർ}
+      \end{flushright}
+    }%
+  };
+
+  % --- LOGO (top-left) ---
+  \node[anchor=north west] at ($(frame.north west)+(8.1cm,1.0cm)$) {
+    \includegraphics[width=2.5cm]{logo-transparent.png}
+  };
+
+
 
 \end{tikzpicture}
 
