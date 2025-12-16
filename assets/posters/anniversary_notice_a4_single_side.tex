@@ -87,30 +87,17 @@
 \begin{document}
 
 \begin{tikzpicture}[remember picture, overlay]
-  % Page background
-  \fill[color=lightGray] (current page.south west) rectangle (current page.north east);
+  % Page background (white, no gray)
+  \fill[color=white] (current page.south west) rectangle (current page.north east);
 
-  % Single full-page frame (unified look)
+  % Single full-page frame (unified look, no border, no shadow)
   \node[anchor=center, inner sep=0pt,
-        fill=white, minimum width=20cm, minimum height=28.7cm,
-        rounded corners=8pt,
-        blur shadow={shadow blur steps=6, shadow xshift=0.12cm, shadow yshift=-0.12cm}]
+        fill=white, minimum width=20cm, minimum height=28.7cm]
         (frame) at (current page.center) {};
-
-  % Single outer border
-  \draw[rounded corners=8pt, borderGray, line width=2pt]
-        (frame.north west) rectangle (frame.south east);
-
-  % Header decoration (top only)
-  \fill[rounded corners=8pt, lightGray]
-        (frame.north west) rectangle ($(frame.north east)+(0,-2.2cm)$);
-  \draw[rounded corners=8pt, borderGray, line width=1pt]
-        (frame.north west) -- ($(frame.north west)+(0,-2.2cm)$) --
-        ($(frame.north east)+(0,-2.2cm)$) -- (frame.north east);
 
   % Registration number (top-right)
   \node[anchor=north east, inner sep=0.35cm, align=right, text=textBlack]
-        at ($(frame.north east)+(-0.2cm,-0.15cm)$) {
+        at ($(frame.north east)+(-0.2cm,-0.0cm)$) {
     {\englishfont\fontsize{8}{10}\selectfont (REG NO: KKD/CA/798/2017)}
   };
 
@@ -121,15 +108,11 @@
         at ($(frame.north)+(0,-0.1cm)$) {
     \parbox{18.8cm}{\centering
 
-      % --- HEADER: Logo + Association name ---
-      \begin{tabular}[b]{@{}c@{\hspace{0.4cm}}c@{}}
-        \includegraphics[width=1.8cm]{assets/posters/logo.jpg} &
-        \raisebox{1.8em}{\malayalamfont\bfseries\fontsize{20}{24}\selectfont
-          നന്മ റസിഡന്റ്സ് അസോസിയേഷൻ}
-      \end{tabular}\\[0.4em]
+      % --- HEADER: Logo (positioned separately) ---
+      \vspace{2.5cm} % Reserve space for the logo placed via TikZ below
 
       % --- Anniversary title (keep large) ---
-      {\malayalamfont\bfseries\fontsize{30}{34}\selectfont
+      {\malayalamfont\bfseries\fontsize{22}{28}\selectfont
         8-ാം വാർഷികാഘോഷം}\\[0.7em]
 
       \rule{7cm}{0.4pt}\\[0.5em]
@@ -140,76 +123,93 @@
 
       % --- Place ---
       {\malayalamfont\fontsize{14}{18}\selectfont
-        സ്ഥലം: പാറക്കോട്ട്പറമ്പ്}\\[0.6em]
+        സ്ഥലം: പാറക്കോട്ട്പറമ്പ്, വെസ്റ്റ് മണാശ്ശേരി}\\[0.6em]
 
-      \rule{5cm}{0.3pt}\\[0.5em]
-
-      % --- Description ---
-      {\malayalamfont\fontsize{13}{17}\selectfont
-        വിവിധ മേഖലകളിൽ കഴിവ് തെളിയിച്ചവർക്ക് അനുമോദനം \\
-        കലാ കായിക വിനോദ പരിപാടികൾ}\\[0.7em]
-
-      % --- Literary competition box ---
-      \tikz[baseline=(text.base)] \node[draw=textBlack, dotted, line width=1.5pt, inner sep=0.4em, rounded corners=4pt] (text) {
-        {\malayalamfont\itshape\fontsize{16}{20}\selectfont
-          ഡിസംബർ 14 ന് സാഹിത്യ മത്സരം}
-      };\\[0.6em]
-
-      % --- Welcome ---
-      {\malayalamfont\bfseries\fontsize{20}{24}\selectfont
-        ഏവർക്കും സ്വാഗതം}\\[0.8em]
+      % --- Chief Guests ---
+      \begin{tabular}{@{}c@{\hspace{2.5cm}}c@{}}
+        % Linto Joseph - MLA (Inauguration)
+        \begin{tikzpicture}
+          \node[circle, draw=borderGray, line width=1.5pt, inner sep=0pt, minimum size=3.4cm,
+                path picture={
+                  \node at ([xshift=0.1cm, yshift=2.5cm]path picture bounding box.center){
+                    \includegraphics[height=3.4cm]{images/Linto_Joseph.jpg}
+                  };
+                }] {};
+        \end{tikzpicture}
+        &
+        % Bindu K P - Councilor (Speech)
+        \begin{tikzpicture}
+          \node[circle, draw=borderGray, line width=1.5pt, inner sep=0pt, minimum size=3.4cm,
+                path picture={
+                  \node at ([xshift=0.1cm, yshift=2.5cm]path picture bounding box.center){
+                    \includegraphics[height=3.4cm]{images/Bindu_K_P.jpg}
+                  };
+                }] {};
+        \end{tikzpicture}
+        \\[0.15em]
+        {\malayalamfont\bfseries\fontsize{11}{14}\selectfont ലിന്റോ ജോസഫ്} &
+        {\malayalamfont\bfseries\fontsize{11}{14}\selectfont ബിന്ദു കെ പി} \\[-0.1em]
+        {\malayalamfont\fontsize{9}{12}\selectfont എം.എൽ.എ} &
+        {\malayalamfont\fontsize{9}{12}\selectfont മുനിസിപ്പൽ കൗൺസിലർ} \\[-0.1em]
+        {\malayalamfont\fontsize{10}{13}\selectfont \textit{ഉദ്ഘാടനം}} &
+        {\malayalamfont\fontsize{10}{13}\selectfont \textit{ആശംസ}}
+      \end{tabular}\\[0.5em]
 
       % --- Separator before program ---
-      \rule{9cm}{0.5pt}\\[0.5em]
+      \rule{9cm}{0.5pt}\\[0.4em]
 
       % --- Program heading ---
       {\malayalamfont\bfseries\fontsize{18}{22}\selectfont
-        പരിപാടി ക്രമം}\\[0.2em]
+        കാര്യപരിപാടി}\\[0.2em]
 
-      {\malayalamfont\fontsize{11}{14}\selectfont
-        (സമയം/പരിപാടികൾ — ആവശ്യത്തിന് തിരുത്തുക)}\\[0.4em]
-
-      % --- Program table ---
-      \renewcommand{\arraystretch}{1.15}%
-      \setlength{\tabcolsep}{5pt}%
-      \begin{tabular}{|p{2.8cm}|p{14.8cm}|}
-        \hline
-        {\malayalamfont\bfseries\fontsize{10}{13}\selectfont സമയം} &
-        {\malayalamfont\bfseries\fontsize{10}{13}\selectfont പരിപാടി} \\
-        \hline
-        {\englishfont\fontsize{10}{12}\selectfont 09:00} &
-        {\malayalamfont\fontsize{10}{13}\selectfont രജിസ്ട്രേഷൻ / സ്വാഗതം / പ്രഭാതഭക്ഷണം} \\
-        \hline
-        {\englishfont\fontsize{10}{12}\selectfont 10:00} &
-        {\malayalamfont\fontsize{10}{13}\selectfont ഉദ്ഘാടന സമ്മേളനം} \\
-        \hline
-        {\englishfont\fontsize{10}{12}\selectfont 10:45} &
-        {\malayalamfont\fontsize{10}{13}\selectfont കുട്ടികളുടെ പരിപാടികൾ (പാട്ട്/നൃത്തം/കളികൾ)} \\
-        \hline
-        {\englishfont\fontsize{10}{12}\selectfont 12:30} &
-        {\malayalamfont\fontsize{10}{13}\selectfont അനുമോദന ചടങ്ങ് / അവാർഡ് വിതരണം} \\
-        \hline
-        {\englishfont\fontsize{10}{12}\selectfont 13:30} &
-        {\malayalamfont\fontsize{10}{13}\selectfont ഉച്ചഭക്ഷണ ഇടവേള} \\
-        \hline
-        {\englishfont\fontsize{10}{12}\selectfont 15:00} &
-        {\malayalamfont\fontsize{10}{13}\selectfont കലാ/കായിക വിനോദ പരിപാടികൾ} \\
-        \hline
-        {\englishfont\fontsize{10}{12}\selectfont 18:00} &
-        {\malayalamfont\fontsize{10}{13}\selectfont സാംസ്കാരിക സന്ധ്യ} \\
-        \hline
-        {\englishfont\fontsize{10}{12}\selectfont 21:30} &
-        {\malayalamfont\fontsize{10}{13}\selectfont സമാപന സമ്മേളനം} \\
-        \hline
+      % --- Program list (no time, colon format) ---
+      \renewcommand{\arraystretch}{1.3}%
+      \begin{tabular}{@{}p{4.5cm}cp{11.5cm}@{}}
+        {\malayalamfont\fontsize{11}{14}\selectfont സ്വാഗതം} &
+        {\malayalamfont\fontsize{11}{14}\selectfont :} &
+        {\malayalamfont\bfseries\fontsize{11}{14}\selectfont ശ്രീ. ബൈജു മുതുകാടൻ}\\[-0.35em]
+        & & {\malayalamfont\fontsize{9}{12}\selectfont (ജനറൽ കൺവീനർ, 8-ാം വാർഷികാഘോഷം)}\\[0.1em]
+        {\malayalamfont\fontsize{11}{14}\selectfont അദ്ധ്യക്ഷൻ} &
+        {\malayalamfont\fontsize{11}{14}\selectfont :} &
+        {\malayalamfont\bfseries\fontsize{11}{14}\selectfont ശ്രീമതി. നിത്യ കെ. എം}\\[-0.35em]
+        & & {\malayalamfont\fontsize{9}{12}\selectfont (പ്രസിഡന്റ്, നന്മ റസിഡന്റ്സ് അസോസിയേഷൻ)}\\[0.1em]
+        {\malayalamfont\fontsize{11}{14}\selectfont റിപ്പോർട്ട് ആവതരണം} &
+        {\malayalamfont\fontsize{11}{14}\selectfont :} &
+        {\malayalamfont\bfseries\fontsize{11}{14}\selectfont ശ്രീമതി. ഗീത ബാബുരാജ്}\\[-0.35em]
+        & & {\malayalamfont\fontsize{9}{12}\selectfont (സെക്രട്ടറി, നന്മ റസിഡന്റ്സ് അസോസിയേഷൻ)}\\[0.1em]
+        {\malayalamfont\fontsize{11}{14}\selectfont ഉദ്ഘാടനം} &
+        {\malayalamfont\fontsize{11}{14}\selectfont :} &
+        {\malayalamfont\bfseries\fontsize{11}{14}\selectfont ശ്രീ. ലിന്റോ ജോസഫ്}\\[-0.35em]
+        & & {\malayalamfont\fontsize{9}{12}\selectfont (എം.എൽ.എ)}\\[0.1em]
+        {\malayalamfont\fontsize{11}{14}\selectfont അനുമോദനം} &
+        {\malayalamfont\fontsize{11}{14}\selectfont :} &
+        {\malayalamfont\bfseries\fontsize{11}{14}\selectfont ശ്രീ. ലിന്റോ ജോസഫ്}\\[-0.35em]
+        & & {\malayalamfont\fontsize{9}{12}\selectfont (എം.എൽ.എ)}\\[0.1em]
+        {\malayalamfont\fontsize{11}{14}\selectfont ആശംസ} &
+        {\malayalamfont\fontsize{11}{14}\selectfont :} &
+        {\malayalamfont\bfseries\fontsize{11}{14}\selectfont ശ്രീമതി. ബിന്ദു കെ പി}\\[-0.35em]
+        & & {\malayalamfont\fontsize{9}{12}\selectfont (മുനിസിപ്പൽ കൗൺസിലർ)}\\[0.1em]
+        
+        {\malayalamfont\fontsize{11}{14}\selectfont നന്ദി} &
+        {\malayalamfont\fontsize{11}{14}\selectfont :} &
+        {\malayalamfont\bfseries\fontsize{11}{14}\selectfont ശ്രീ. സുനീഷ് ടി.}\\[-0.35em]
+        & & {\malayalamfont\fontsize{9}{12}\selectfont (ട്രഷറർ, നന്മ റസിഡന്റ്സ് അസോസിയേഷൻ)}\\
       \end{tabular}
 
-      \vspace{0.4em}
-      \tikz \node[draw=borderGray, line width=1pt, rounded corners=4pt, inner sep=0.45em, align=left, text width=17.2cm] {
-        {\malayalamfont\fontsize{10}{13}\selectfont
-          \textbf{കുറിപ്പ്:} പരിപാടികളുടെ സമയം സാഹചര്യാനുസരണം മാറ്റം വരാം.\par
-          \textbf{ബന്ധപ്പെടുക:} (ഇവിടെ പേര്/ഫോൺ നമ്പർ ചേർക്കുക)}
-      };
+
+
     }%
+  };
+
+  % --- LOGO (independently positioned) ---
+  \node[anchor=north west] at ($(frame.north west)+(0.0cm,0.8cm)$) {
+    \includegraphics[width=4.2cm]{assets/posters/logo.jpg}
+  };
+
+  % --- ASSOCIATION NAME (independently positioned) ---
+  \node[anchor=west] at ($(frame.north west)+(4.8cm,-1.8cm)$) {
+    \malayalamfont\bfseries\fontsize{22}{26}\selectfont
+    നന്മ റസിഡന്റ്സ് അസോസിയേഷൻ
   };
 
 \end{tikzpicture}
