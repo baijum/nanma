@@ -116,8 +116,9 @@
 \begin{document}
 
 \begin{tikzpicture}[remember picture, overlay]
-  % Page background - warm off-white
-  \fill[warmOffWhite] (current page.south west) rectangle (current page.north east);
+  % Page background - gradient (warm off-white to golden tint)
+  \shade[top color=warmOffWhite, bottom color=mutedGold!20!warmOffWhite]
+        (current page.south west) rectangle (current page.north east);
 
   % Frame for positioning (no fill, so header shows through)
   \node[anchor=center, inner sep=0pt,
@@ -269,8 +270,9 @@
 \newpage
 
 \begin{tikzpicture}[remember picture, overlay]
-  % Page background - warm off-white (matching page 1)
-  \fill[warmOffWhite] (current page.south west) rectangle (current page.north east);
+  % Page background - gradient (matching page 1)
+  \shade[top color=warmOffWhite, bottom color=mutedGold!20!warmOffWhite]
+        (current page.south west) rectangle (current page.north east);
 
   % Header band - deep teal at top
   \fill[deepTeal] (current page.north west) rectangle ([yshift=-2.5cm]current page.north east);
