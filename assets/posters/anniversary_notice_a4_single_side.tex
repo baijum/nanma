@@ -116,9 +116,10 @@
 \begin{document}
 
 \begin{tikzpicture}[remember picture, overlay]
-  % Page background - gradient (warm off-white to golden tint)
-  \shade[top color=warmOffWhite, bottom color=mutedGold!20!warmOffWhite]
-        (current page.south west) rectangle (current page.north east);
+  % Page background - custom image
+  \node[anchor=center, inner sep=0pt] at (current page.center) {
+    \includegraphics[width=\paperwidth, height=\paperheight]{bg1.png}
+  };
 
   % Frame for positioning (no fill, so header shows through)
   \node[anchor=center, inner sep=0pt,
@@ -142,7 +143,7 @@
     \parbox{18.8cm}{\centering
 
       % --- HEADER: Logo (positioned separately) ---
-      \vspace{2.6cm} % Reserve space for the logo placed via TikZ below
+      \vspace{3.0cm} % Reserve space for the logo placed via TikZ below
 
       % --- Anniversary title (keep large) ---
       {\color{tealDark}\keraleeyamfont\fontsize{40}{42}\selectfont
@@ -247,7 +248,7 @@
 
   % --- LOGO (independently positioned) ---
   \node[anchor=north west] at ($(frame.north west)+(-0.69cm,1.125cm)$) {
-    \includegraphics[width=4.2cm]{logo.png}
+    \includegraphics[width=3.9cm]{logo.png}
   };
 
   % --- ASSOCIATION NAME (independently positioned) ---
@@ -360,11 +361,6 @@
         {\nupuramfont\fontsize{11}{14}\selectfont ജനറൽ കൺവീനർ}
       \end{flushright}
     }%
-  };
-
-  % --- LOGO (top-left) ---
-  \node[anchor=north west] at ($(frame.north west)+(8.1cm,1.0cm)$) {
-    \includegraphics[width=2.5cm]{logo.png}
   };
 
 \end{tikzpicture}
