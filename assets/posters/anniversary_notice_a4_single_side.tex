@@ -73,6 +73,13 @@
 ]{Nupuram}
 \let\rachanafont\nupuramfont % alias for backward compatibility
 
+% Keraleeyam font for decorative titles (from local files)
+\newfontfamily\keraleeyamfont[
+  Path=assets/fonts/,
+  Script=Malayalam,
+  UprightFont=Keraleeyam-Regular.ttf
+]{Keraleeyam}
+
 % Latin sans font selection with fallback
 \IfFontExistsTF{TeX Gyre Heros}{
   \newfontfamily\englishfont{TeX Gyre Heros}
@@ -123,7 +130,7 @@
       \vspace{2.2cm} % Reserve space for the logo placed via TikZ below
 
       % --- Anniversary title (keep large) ---
-      {\malayalamfont\bfseries\fontsize{30}{32}\selectfont
+      {\keraleeyamfont\fontsize{40}{42}\selectfont
         8-ാം വാർഷികാഘോഷം}\\[0.5em]
 
       % --- Decorative separator after anniversary title ---
