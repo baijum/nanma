@@ -9,11 +9,17 @@
 \geometry{top=0.4cm,bottom=0.4cm,left=0.5cm,right=0.5cm}
 
 \usepackage{xcolor}
-% Black and white colors (gray allowed)
-\definecolor{textBlack}{gray}{0}
-\definecolor{textGray}{gray}{0.3}
-\definecolor{borderGray}{gray}{0.5}
-\definecolor{lightGray}{gray}{0.92}
+% Color palette
+\definecolor{warmOffWhite}{HTML}{FAF9F6}  % Background
+\definecolor{deepTeal}{HTML}{0F4C5C}       % Header band
+\definecolor{mutedGold}{HTML}{C9A24D}      % Accent lines
+\definecolor{charcoal}{HTML}{2B2B2B}       % Body text
+\definecolor{tealDark}{HTML}{083D4A}       % Section titles
+% Legacy aliases
+\definecolor{textBlack}{HTML}{2B2B2B}
+\definecolor{textGray}{HTML}{083D4A}
+\definecolor{borderGray}{HTML}{C9A24D}
+\definecolor{lightGray}{HTML}{FAF9F6}
 
 \usepackage{fontspec}
 \usepackage{polyglossia}
@@ -110,18 +116,19 @@
 \begin{document}
 
 \begin{tikzpicture}[remember picture, overlay]
-  % Page background - warm gradient (orange to golden yellow)
-  \shade[top color=orange!70, bottom color=yellow!50] 
-        (current page.south west) rectangle (current page.north east);
+  % Page background - warm off-white
+  \fill[warmOffWhite] (current page.south west) rectangle (current page.north east);
 
-  % Single full-page frame (unified look, no border, no shadow)
-  % Semi-transparent white so gradient shows through dimly
+  % Frame for positioning (no fill, so header shows through)
   \node[anchor=center, inner sep=0pt,
-        fill=white, fill opacity=0.85, minimum width=20cm, minimum height=28.7cm]
+        minimum width=20cm, minimum height=28.7cm]
         (frame) at (current page.center) {};
 
-  % Registration number (top-right)
-  \node[anchor=north east, inner sep=0.35cm, align=right, text=textBlack]
+  % Header band - deep teal at top (drawn after frame so it's visible)
+  \fill[deepTeal] (current page.north west) rectangle ([yshift=-3.5cm]current page.north east);
+
+  % Registration number (top-right, on teal header)
+  \node[anchor=north east, inner sep=0.35cm, align=right, text=white]
         at ($(frame.north east)+(-0.2cm,0.2cm)$) {
     {\englishfont\fontsize{8}{10}\selectfont (REG NO: KKD/CA/798/2017)}
   };
@@ -129,15 +136,15 @@
   % ========================================
   % CONTENT (flows top → bottom)
   % ========================================
-  \node[anchor=north, inner sep=0.6cm, align=center, text=textBlack]
+  \node[anchor=north, inner sep=0.6cm, align=center, text=charcoal]
         at ($(frame.north)+(0,-0.1cm)$) {
     \parbox{18.8cm}{\centering
 
       % --- HEADER: Logo (positioned separately) ---
-      \vspace{2.2cm} % Reserve space for the logo placed via TikZ below
+      \vspace{2.6cm} % Reserve space for the logo placed via TikZ below
 
       % --- Anniversary title (keep large) ---
-      {\keraleeyamfont\fontsize{40}{42}\selectfont
+      {\color{tealDark}\keraleeyamfont\fontsize{40}{42}\selectfont
         8-ാം വാർഷികാഘോഷം}\\[0.5em]
 
       % --- Decorative separator after anniversary title ---
@@ -168,10 +175,10 @@
       \end{tabular}\\[0.4em]
 
       % --- Separator before program ---
-      \rule{9cm}{0.5pt}\\[0.3em]
+      {\color{mutedGold}\rule{9cm}{0.5pt}}\\[0.3em]
 
       % --- Program heading ---
-      {\malayalamfont\bfseries\fontsize{18}{22}\selectfont
+      {\color{tealDark}\malayalamfont\bfseries\fontsize{18}{22}\selectfont
         കാര്യപരിപാടി}\\[0.2em]
 
       % --- Program list (no time, colon format) ---
@@ -238,18 +245,18 @@
   };
 
   % --- LOGO (independently positioned) ---
-  \node[anchor=north west] at ($(frame.north west)+(-0.4cm,1.6cm)$) {
-    \includegraphics[width=4.2cm]{logo-transparent.png}
+  \node[anchor=north west] at ($(frame.north west)+(-0.69cm,1.125cm)$) {
+    \includegraphics[width=4.2cm]{logo.png}
   };
 
   % --- ASSOCIATION NAME (independently positioned) ---
-  \node[anchor=west] at ($(frame.north west)+(4.0cm,-1.2cm)$) {
+  \node[anchor=west, text=white] at ($(frame.north west)+(4.0cm,-1.2cm)$) {
     \malayalamfont\bfseries\fontsize{24}{28}\selectfont
     നന്മ റസിഡന്റ്സ് അസോസിയേഷൻ
   };
 
     % --- ASSOCIATION NAME (independently positioned) ---
-    \node[anchor=west] at ($(frame.north west)+(9.1cm,-2.2cm)$) {
+    \node[anchor=west, text=white] at ($(frame.north west)+(9.1cm,-2.2cm)$) {
       \malayalamfont\bfseries\fontsize{20}{22}\selectfont
       മണാശ്ശേരി
     };
@@ -262,17 +269,19 @@
 \newpage
 
 \begin{tikzpicture}[remember picture, overlay]
-  % Page background - warm gradient (matching page 1)
-  \shade[top color=orange!70, bottom color=yellow!50] 
-        (current page.south west) rectangle (current page.north east);
+  % Page background - warm off-white (matching page 1)
+  \fill[warmOffWhite] (current page.south west) rectangle (current page.north east);
 
-  % Semi-transparent white frame
+  % Header band - deep teal at top
+  \fill[deepTeal] (current page.north west) rectangle ([yshift=-2.5cm]current page.north east);
+
+  % Content frame
   \node[anchor=center, inner sep=0pt,
-        fill=white, fill opacity=0.90, minimum width=20cm, minimum height=28.7cm]
+        fill=warmOffWhite, minimum width=20cm, minimum height=28.7cm]
         (frame) at (current page.center) {};
 
   % Content
-  \node[anchor=north, inner sep=1cm, align=left, text=textBlack]
+  \node[anchor=north, inner sep=1cm, align=left, text=charcoal]
         at ($(frame.north)+(0,1.3cm)$) {
     \parbox{17.5cm}{
       % --- Header with place and date (right-aligned) ---
@@ -321,7 +330,7 @@
 
   % --- LOGO (top-left) ---
   \node[anchor=north west] at ($(frame.north west)+(8.1cm,1.0cm)$) {
-    \includegraphics[width=2.5cm]{logo-transparent.png}
+    \includegraphics[width=2.5cm]{logo.png}
   };
 
 
