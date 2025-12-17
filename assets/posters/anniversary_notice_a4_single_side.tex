@@ -262,6 +262,38 @@
       മണാശ്ശേരി
     };
 
+  % ========================================
+  % DECORATIVE: Coconut Palm Silhouettes
+  % ========================================
+  
+  % Left side - Coconut palm silhouette
+  \begin{scope}[shift={(current page.west)}, xshift=1.2cm, yshift=-8cm, opacity=0.4]
+    % Trunk (curved)
+    \draw[deepTeal, line width=2pt] (0,0) to[out=85,in=-90] (0.3,5);
+    % Palm fronds
+    \foreach \angle/\len in {-70/2.5, -45/3, -20/3.2, 5/3, 30/2.8, 55/2.3} {
+      \draw[deepTeal, line width=1.2pt] (0.3,5) to[out=\angle+90,in=180] ++(\angle:\len);
+    }
+    % Coconuts
+    \fill[deepTeal] (0.1,4.6) circle (0.15);
+    \fill[deepTeal] (0.4,4.5) circle (0.15);
+    \fill[deepTeal] (0.25,4.3) circle (0.15);
+  \end{scope}
+
+  % Right side - Coconut palm silhouette (mirrored)
+  \begin{scope}[shift={(current page.east)}, xshift=-1.2cm, yshift=-10cm, opacity=0.4, xscale=-1]
+    % Trunk (curved)
+    \draw[deepTeal, line width=2pt] (0,0) to[out=85,in=-90] (0.3,4.5);
+    % Palm fronds
+    \foreach \angle/\len in {-70/2.2, -45/2.7, -20/2.9, 5/2.7, 30/2.5, 55/2} {
+      \draw[deepTeal, line width=1.2pt] (0.3,4.5) to[out=\angle+90,in=180] ++(\angle:\len);
+    }
+    % Coconuts
+    \fill[deepTeal] (0.1,4.1) circle (0.12);
+    \fill[deepTeal] (0.35,4) circle (0.12);
+    \fill[deepTeal] (0.2,3.85) circle (0.12);
+  \end{scope}
+
 \end{tikzpicture}
 
 % ============================================================
@@ -334,8 +366,6 @@
   \node[anchor=north west] at ($(frame.north west)+(8.1cm,1.0cm)$) {
     \includegraphics[width=2.5cm]{logo.png}
   };
-
-
 
 \end{tikzpicture}
 
