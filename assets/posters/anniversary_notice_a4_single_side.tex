@@ -108,7 +108,7 @@
 
   % Registration number (top-right)
   \node[anchor=north east, inner sep=0.35cm, align=right, text=textBlack]
-        at ($(frame.north east)+(-0.2cm,-0.0cm)$) {
+        at ($(frame.north east)+(-0.2cm,0.2cm)$) {
     {\englishfont\fontsize{8}{10}\selectfont (REG NO: KKD/CA/798/2017)}
   };
 
@@ -120,13 +120,15 @@
     \parbox{18.8cm}{\centering
 
       % --- HEADER: Logo (positioned separately) ---
-      \vspace{2.6cm} % Reserve space for the logo placed via TikZ below
+      \vspace{2.2cm} % Reserve space for the logo placed via TikZ below
 
       % --- Anniversary title (keep large) ---
-      {\malayalamfont\bfseries\fontsize{22}{26}\selectfont
+      {\malayalamfont\bfseries\fontsize{30}{32}\selectfont
         8-ാം വാർഷികാഘോഷം}\\[0.5em]
 
-      \rule{7cm}{0.4pt}\\[0.4em]
+      % --- Decorative separator after anniversary title ---
+      % \rule{7cm}{0.4pt}\\[0.4em]
+      \vspace{0.2cm} % Reserve space for the logo placed via TikZ below
 
       % --- Date & Time ---
       {\malayalamfont\fontsize{14}{18}\selectfont
@@ -142,7 +144,7 @@
         \includegraphics[height=5.2cm]{images/Linto_Joseph_new.png}
         &
         % Bindu K P - Councilor (Speech) - smaller
-        \includegraphics[height=3.3cm]{images/Bindu_K_P_new.png}
+        \includegraphics[height=3.9cm]{images/Bindu_K_P_new.png}
         \\[0.15em]
         {\malayalamfont\bfseries\fontsize{11}{14}\selectfont ശ്രീ. ലിന്റോ ജോസഫ്} &
         {\malayalamfont\bfseries\fontsize{11}{14}\selectfont ശ്രീമതി. ബിന്ദു കെ. പി.} \\[-0.1em]
@@ -166,7 +168,7 @@
         {\malayalamfont\fontsize{11}{14}\selectfont സ്വാഗതം} &
         {\malayalamfont\fontsize{11}{14}\selectfont :} &
         {\malayalamfont\bfseries\fontsize{11}{14}\selectfont ശ്രീ. ബൈജു മുതുകാടൻ}\\[-0.35em]
-        & & {\malayalamfont\fontsize{9}{12}\selectfont (ജനറൽ കൺവീനർ, 8-ാം വാർഷികാഘോഷം)}\\[0.05em]
+        & & {\malayalamfont\fontsize{9}{12}\selectfont (ജനറൽ കൺവീനർ, നന്മ സ്വാഗതസംഘം)}\\[0.05em]
         {\malayalamfont\fontsize{11}{14}\selectfont അദ്ധ്യക്ഷൻ} &
         {\malayalamfont\fontsize{11}{14}\selectfont :} &
         {\malayalamfont\bfseries\fontsize{11}{14}\selectfont ശ്രീമതി. നിത്യ കെ. എം.}\\[-0.35em]
@@ -208,26 +210,26 @@
 
       \vspace{0.6em}
       % --- Welcome All (bottom) ---
-      {\nupuramfont\bfseries\fontsize{28}{34}\selectfont
+      {\nupuramfont\bfseries\fontsize{22}{24}\selectfont
         ഏവർക്കും സ്വാഗതം!}
 
     }%
   };
 
   % --- LOGO (independently positioned) ---
-  \node[anchor=north west] at ($(frame.north west)+(0.0cm,-0.1cm)$) {
+  \node[anchor=north west] at ($(frame.north west)+(-0.4cm,1.6cm)$) {
     \includegraphics[width=4.2cm]{logo-transparent.png}
   };
 
   % --- ASSOCIATION NAME (independently positioned) ---
-  \node[anchor=west] at ($(frame.north west)+(4.8cm,-1.8cm)$) {
-    \malayalamfont\bfseries\fontsize{22}{26}\selectfont
+  \node[anchor=west] at ($(frame.north west)+(4.0cm,-1.2cm)$) {
+    \malayalamfont\bfseries\fontsize{24}{28}\selectfont
     നന്മ റസിഡന്റ്സ് അസോസിയേഷൻ
   };
 
     % --- ASSOCIATION NAME (independently positioned) ---
-    \node[anchor=west] at ($(frame.north west)+(9.1cm,-2.8cm)$) {
-      \malayalamfont\bfseries\fontsize{22}{26}\selectfont
+    \node[anchor=west] at ($(frame.north west)+(9.1cm,-2.2cm)$) {
+      \malayalamfont\bfseries\fontsize{22}{24}\selectfont
       മണാശ്ശേരി
     };
 
