@@ -8,11 +8,14 @@ NOTICE_A4_SINGLE_SIDE_PDF := assets/posters/anniversary_notice_a4_single_side.pd
 NOTICE_COLOR_TEX := assets/posters/anniversary_notice_color.tex
 NOTICE_COLOR_A5_PDF := assets/posters/anniversary_notice_color.pdf
 NOTICE_COLOR_A4_PDF := assets/posters/anniversary_notice_color_a4.pdf
+NOTICE_INSTAGRAM_TEX := assets/posters/anniversary_notice_instagram.tex
+NOTICE_INSTAGRAM_PDF := assets/posters/anniversary_notice_instagram.pdf
+NOTICE_INSTAGRAM_PNG := assets/posters/anniversary_notice_instagram.png
 PDFJAM := /Library/TeX/texbin/pdfjam
 ENGINE := xelatex
 ENGINE_FLAGS := -interaction=nonstopmode -halt-on-error
 
-.PHONY: all poster notice notice-a5 notice-a4 notice-a4-single-side notice-color notice-color-a5 notice-color-a4 clean distclean force-notice force-poster
+.PHONY: all poster notice notice-a5 notice-a4 notice-a4-single-side notice-color notice-color-a5 notice-color-a4 notice-instagram notice-instagram-png clean distclean force-notice force-poster
 
 all: poster notice-a4 notice-color-a4
 
@@ -31,6 +34,10 @@ notice-color: notice-color-a4
 notice-color-a5: $(NOTICE_COLOR_A5_PDF)
 
 notice-color-a4: $(NOTICE_COLOR_A4_PDF)
+
+notice-instagram: $(NOTICE_INSTAGRAM_PDF)
+
+notice-instagram-png: $(NOTICE_INSTAGRAM_PNG)
 
 $(POSTER_PDF): $(POSTER_TEX)
 	@echo "Building poster with $(ENGINE)…"
@@ -60,12 +67,21 @@ $(NOTICE_COLOR_A4_PDF): $(NOTICE_COLOR_A5_PDF)
 	@echo "Combining two A5 color pages into A4 with pdfjam…"
 	$(PDFJAM) --nup 1x2 --a4paper $(NOTICE_COLOR_A5_PDF) '1,1' -o $@
 
+$(NOTICE_INSTAGRAM_PDF): $(NOTICE_INSTAGRAM_TEX)
+	@echo "Building Instagram poster with $(ENGINE)…"
+	$(ENGINE) $(ENGINE_FLAGS) -output-directory=$(dir $@) $<
+	$(ENGINE) $(ENGINE_FLAGS) -output-directory=$(dir $@) $<
+
+$(NOTICE_INSTAGRAM_PNG): $(NOTICE_INSTAGRAM_PDF)
+	@echo "Converting Instagram poster PDF to PNG (1080x1080px)…"
+	magick -density 300 $(NOTICE_INSTAGRAM_PDF) -quality 100 -resize 1080x1080 $@
+
 clean:
 	@rm -f assets/posters/*.aux assets/posters/*.log assets/posters/*.out assets/posters/*.toc
-	@rm -f $(POSTER_PDF) $(NOTICE_A5_PDF) $(NOTICE_A4_PDF) $(NOTICE_A4_SINGLE_SIDE_PDF) $(NOTICE_COLOR_A5_PDF) $(NOTICE_COLOR_A4_PDF)
+	@rm -f $(POSTER_PDF) $(NOTICE_A5_PDF) $(NOTICE_A4_PDF) $(NOTICE_A4_SINGLE_SIDE_PDF) $(NOTICE_COLOR_A5_PDF) $(NOTICE_COLOR_A4_PDF) $(NOTICE_INSTAGRAM_PDF) $(NOTICE_INSTAGRAM_PNG)
 
 distclean: clean
-	@rm -f $(POSTER_PDF) $(NOTICE_A5_PDF) $(NOTICE_A4_PDF) $(NOTICE_A4_SINGLE_SIDE_PDF) $(NOTICE_COLOR_A5_PDF) $(NOTICE_COLOR_A4_PDF)
+	@rm -f $(POSTER_PDF) $(NOTICE_A5_PDF) $(NOTICE_A4_PDF) $(NOTICE_A4_SINGLE_SIDE_PDF) $(NOTICE_COLOR_A5_PDF) $(NOTICE_COLOR_A4_PDF) $(NOTICE_INSTAGRAM_PDF) $(NOTICE_INSTAGRAM_PNG)
 
 force-notice:
 	@rm -f $(NOTICE_A5_PDF) $(NOTICE_A4_PDF)
