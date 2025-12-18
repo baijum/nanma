@@ -1,0 +1,221 @@
+\documentclass[12pt]{article}
+% Compile with XeLaTeX. Instagram square format (1:1 ratio)
+% Output: 1080x1080px equivalent
+%
+% Compile with:
+%   xelatex -output-directory assets/posters assets/posters/anniversary_notice_instagram.tex
+
+\usepackage{geometry}
+% Square format optimized for Instagram (1:1 ratio)
+\geometry{paperwidth=15cm, paperheight=15cm, top=0.3cm, bottom=0.3cm, left=0.3cm, right=0.3cm}
+
+\usepackage{xcolor}
+% Color palette (same as main notice)
+\definecolor{warmOffWhite}{HTML}{FAF9F6}
+\definecolor{deepTeal}{HTML}{0F4C5C}
+\definecolor{mutedGold}{HTML}{C9A24D}
+\definecolor{charcoal}{HTML}{2B2B2B}
+\definecolor{tealDark}{HTML}{083D4A}
+\definecolor{borderGray}{HTML}{C9A24D}
+\definecolor{lightGray}{HTML}{FAF9F6}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{malayalam}
+\setotherlanguage{english}
+
+% Malayalam font selection with fallbacks
+\IfFontExistsTF{Noto Sans Malayalam}{
+  \newfontfamily\malayalamfont[Script=Malayalam]{Noto Sans Malayalam}
+  \newfontfamily\malayalamfontsf[Script=Malayalam]{Noto Sans Malayalam}
+}{
+  \IfFontExistsTF{Rachana}{
+    \newfontfamily\malayalamfont[Script=Malayalam]{Rachana}
+    \newfontfamily\malayalamfontsf[Script=Malayalam]{Rachana}
+  }{
+    \IfFontExistsTF{Malayalam Sangam MN}{
+      \newfontfamily\malayalamfont{Malayalam Sangam MN}
+      \newfontfamily\malayalamfontsf{Malayalam Sangam MN}
+    }{
+      \newfontfamily\malayalamfont{Arial Unicode MS}
+      \newfontfamily\malayalamfontsf{Arial Unicode MS}
+    }
+  }
+}
+
+% Nupuram font for formal text (from local files)
+\newfontfamily\nupuramfont[
+  Path=assets/fonts/,
+  Script=Malayalam,
+  UprightFont=Nupuram-Regular.ttf,
+  BoldFont=Nupuram-Bold.ttf
+]{Nupuram}
+
+% Keraleeyam font for decorative titles (from local files)
+\newfontfamily\keraleeyamfont[
+  Path=assets/fonts/,
+  Script=Malayalam,
+  UprightFont=Keraleeyam-Regular.ttf
+]{Keraleeyam}
+
+% Latin sans font selection with fallback
+\IfFontExistsTF{TeX Gyre Heros}{
+  \newfontfamily\englishfont{TeX Gyre Heros}
+  \setsansfont{TeX Gyre Heros}
+}{
+  \IfFontExistsTF{Helvetica Neue}{
+    \newfontfamily\englishfont{Helvetica Neue}
+    \setsansfont{Helvetica Neue}
+  }{
+    \newfontfamily\englishfont{Arial}
+    \setsansfont{Arial}
+  }
+}
+
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{calc, backgrounds, shadows.blur}
+
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{tikzpicture}[remember picture, overlay]
+  % Page background - warm gradient for square format
+  \shade[top color=warmOffWhite, bottom color=mutedGold!25!warmOffWhite]
+        (current page.south west) rectangle (current page.north east);
+
+  % Subtle decorative pattern overlay
+  \foreach \i in {0,1,...,8} {
+    \foreach \j in {0,1,...,8} {
+      \fill[mutedGold, opacity=0.03] ($(current page.south west)+(\i*1.9cm+0.3cm, \j*1.9cm+0.3cm)$) circle (0.15cm);
+    }
+  }
+
+  % Header band - deep teal at top
+  \fill[deepTeal] (current page.north west) rectangle ([yshift=-2.6cm]current page.north east);
+
+  % ========================================
+  % HEADER SECTION
+  % ========================================
+  
+  % Logo (left side of header)
+  \node[anchor=north west] at ($(current page.north west)+(0.15cm,-0.1cm)$) {
+    \includegraphics[width=2.5cm]{logo.png}
+  };
+
+  % Association name (on header band)
+  \node[anchor=west, text=white] at ($(current page.north west)+(2.7cm,-0.85cm)$) {
+    \malayalamfont\bfseries\fontsize{16}{20}\selectfont
+    നന്മ റസിഡന്റ്സ് അസോസിയേഷൻ
+  };
+
+  % Location (on header band)
+  \node[anchor=west, text=white] at ($(current page.north west)+(5.8cm,-1.6cm)$) {
+    \malayalamfont\bfseries\fontsize{13}{16}\selectfont
+    മണാശ്ശേരി
+  };
+
+  % Registration number (top-right)
+  \node[anchor=north east, inner sep=0.2cm, text=white]
+        at ($(current page.north east)+(-0.15cm,0cm)$) {
+    {\englishfont\fontsize{6}{8}\selectfont (REG NO: KKD/CA/798/2017)}
+  };
+
+  % ========================================
+  % MAIN CONTENT
+  % ========================================
+  \node[anchor=north, inner sep=0.2cm, align=center, text=charcoal]
+        at ($(current page.north)+(0,-2.7cm)$) {
+    \parbox{14cm}{\centering
+
+      % --- Anniversary title ---
+      {\color{tealDark}\keraleeyamfont\fontsize{32}{36}\selectfont
+        8-ാം വാർഷികാഘോഷം}\\[0.3em]
+
+      % --- Decorative separator ---
+      {\color{mutedGold}\rule{5cm}{0.5pt}}\\[0.3em]
+
+      % --- Date & Time ---
+      {\malayalamfont\fontsize{12}{15}\selectfont
+        2025 ഡിസം: 27 ശനി രാവിലെ 9 മുതൽ രാത്രി 10 വരെ}\\[0.2em]
+
+      % --- Place ---
+      {\malayalamfont\fontsize{12}{15}\selectfont
+        സ്ഥലം: പാറക്കോട്ട്പറമ്പ്, വെസ്റ്റ് മണാശ്ശേരി}\\[0.4em]
+
+      % --- Chief Guests (side by side) ---
+      \begin{tabular}{@{}c@{\hspace{1cm}}c@{}}
+        \includegraphics[height=3.4cm]{images/Linto_Joseph_new.png}
+        &
+        \includegraphics[height=2.55cm]{images/Bindu_K_P_new.png}
+        \\[0.1em]
+        {\malayalamfont\bfseries\fontsize{9}{12}\selectfont ശ്രീ. ലിന്റോ ജോസഫ്} &
+        {\malayalamfont\bfseries\fontsize{9}{12}\selectfont ശ്രീമതി. ബിന്ദു കെ. പി.} \\[-0.15em]
+        {\malayalamfont\fontsize{7}{10}\selectfont ബഹു. എം.എൽ.എ, തിരുവമ്പാടി} &
+        {\malayalamfont\fontsize{7}{10}\selectfont ബഹു. കൗൺസിലർ, മുക്കം} \\[-0.15em]
+        {\color{tealDark}\malayalamfont\fontsize{7}{10}\selectfont ഉദ്ഘാടനം} &
+        {\color{tealDark}\malayalamfont\fontsize{7}{10}\selectfont മുഖ്യാതിഥി} \\
+      \end{tabular}\\[0.3em]
+
+      % --- Key Timings Box ---
+      \tikz \node[draw=borderGray, line width=1pt, rounded corners=5pt, inner sep=0.35em, fill=white, opacity=0.9, text opacity=1] {
+        \begin{tabular}{@{}l@{\hspace{0.3cm}}l@{\hspace{0.6cm}}l@{\hspace{0.3cm}}l@{}}
+          {\malayalamfont\fontsize{8}{11}\selectfont കായികമത്സരങ്ങൾ} & {\englishfont\fontsize{8}{11}\selectfont 9 AM} &
+          {\malayalamfont\fontsize{8}{11}\selectfont ഉദ്ഘാടനം} & {\englishfont\fontsize{8}{11}\selectfont 10 AM} \\
+          {\malayalamfont\fontsize{8}{11}\selectfont കായികമത്സരങ്ങൾ തുടരും} & {\englishfont\fontsize{8}{11}\selectfont 11 AM} &
+          {\malayalamfont\fontsize{8}{11}\selectfont സ്റ്റേജ് പരിപാടികൾ} & {\englishfont\fontsize{8}{11}\selectfont 6 PM – 10 PM} \\
+        \end{tabular}
+      };
+
+      \vspace{0.25em}
+      % --- Exhibition highlight ---
+      \tikz \node[rounded corners=4pt, inner sep=0.3em, fill=tealDark!15] {
+        {\color{tealDark}\nupuramfont\fontsize{10}{13}\selectfont
+          ചിത്രരചന, കരകൗശല പ്രദർശനം വേദിക്കരികിൽ}
+      };
+
+      \vspace{0.3em}
+      % --- Welcome message ---
+      {\nupuramfont\bfseries\fontsize{18}{22}\selectfont
+        ഏവർക്കും സ്വാഗതം!}
+
+    }%
+  };
+
+  % ========================================
+  % DECORATIVE: Coconut Palm Silhouettes
+  % ========================================
+  
+  % Left side - Coconut palm silhouette
+  \begin{scope}[shift={(current page.south west)}, xshift=0.8cm, yshift=0.5cm, opacity=0.35]
+    % Trunk (curved)
+    \draw[deepTeal, line width=1.5pt] (0,0) to[out=85,in=-90] (0.2,3.5);
+    % Palm fronds
+    \foreach \angle/\len in {-70/1.8, -45/2.1, -20/2.2, 5/2.1, 30/1.9, 55/1.6} {
+      \draw[deepTeal, line width=1pt] (0.2,3.5) to[out=\angle+90,in=180] ++(\angle:\len);
+    }
+    % Coconuts
+    \fill[deepTeal] (0.05,3.2) circle (0.1);
+    \fill[deepTeal] (0.3,3.1) circle (0.1);
+    \fill[deepTeal] (0.18,3) circle (0.1);
+  \end{scope}
+
+  % Right side - Coconut palm silhouette (mirrored)
+  \begin{scope}[shift={(current page.south east)}, xshift=-0.8cm, yshift=0.8cm, opacity=0.35, xscale=-1]
+    % Trunk (curved)
+    \draw[deepTeal, line width=1.5pt] (0,0) to[out=85,in=-90] (0.2,3);
+    % Palm fronds
+    \foreach \angle/\len in {-70/1.5, -45/1.8, -20/2, 5/1.8, 30/1.7, 55/1.4} {
+      \draw[deepTeal, line width=1pt] (0.2,3) to[out=\angle+90,in=180] ++(\angle:\len);
+    }
+    % Coconuts
+    \fill[deepTeal] (0.05,2.7) circle (0.08);
+    \fill[deepTeal] (0.25,2.6) circle (0.08);
+    \fill[deepTeal] (0.15,2.5) circle (0.08);
+  \end{scope}
+
+\end{tikzpicture}
+
+\end{document}
+
