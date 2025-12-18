@@ -1,0 +1,186 @@
+\documentclass[12pt]{article}
+% Compile with XeLaTeX. Instagram square format (1:1 ratio)
+% Output: 1080x1080px equivalent
+% Uses bg2.png as background image
+%
+% Compile with:
+%   xelatex -output-directory assets/posters assets/posters/anniversary_notice_instagram_bg2.tex
+
+\usepackage{geometry}
+% Square format optimized for Instagram (1:1 ratio)
+\geometry{paperwidth=15cm, paperheight=15cm, top=0.3cm, bottom=0.3cm, left=0.3cm, right=0.3cm}
+
+\usepackage{xcolor}
+% Color palette
+\definecolor{warmOffWhite}{HTML}{FAF9F6}
+\definecolor{deepTeal}{HTML}{0F4C5C}
+\definecolor{mutedGold}{HTML}{C9A24D}
+\definecolor{charcoal}{HTML}{2B2B2B}
+\definecolor{tealDark}{HTML}{083D4A}
+\definecolor{borderGray}{HTML}{C9A24D}
+\definecolor{lightGray}{HTML}{FAF9F6}
+% New color scheme
+\definecolor{maintext}{HTML}{0E3A3F}
+\definecolor{bodytext}{HTML}{1E1E1E}
+\definecolor{accentgold}{HTML}{C9A24D}
+\definecolor{navy}{HTML}{1C2E4A}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{malayalam}
+\setotherlanguage{english}
+
+% Malayalam font selection with fallbacks
+\IfFontExistsTF{Noto Sans Malayalam}{
+  \newfontfamily\malayalamfont[Script=Malayalam]{Noto Sans Malayalam}
+  \newfontfamily\malayalamfontsf[Script=Malayalam]{Noto Sans Malayalam}
+}{
+  \IfFontExistsTF{Rachana}{
+    \newfontfamily\malayalamfont[Script=Malayalam]{Rachana}
+    \newfontfamily\malayalamfontsf[Script=Malayalam]{Rachana}
+  }{
+    \IfFontExistsTF{Malayalam Sangam MN}{
+      \newfontfamily\malayalamfont{Malayalam Sangam MN}
+      \newfontfamily\malayalamfontsf{Malayalam Sangam MN}
+    }{
+      \newfontfamily\malayalamfont{Arial Unicode MS}
+      \newfontfamily\malayalamfontsf{Arial Unicode MS}
+    }
+  }
+}
+
+% Nupuram font for formal text (from local files)
+\newfontfamily\nupuramfont[
+  Path=assets/fonts/,
+  Script=Malayalam,
+  UprightFont=Nupuram-Regular.ttf,
+  BoldFont=Nupuram-Bold.ttf
+]{Nupuram}
+
+% Keraleeyam font for decorative titles (from local files)
+\newfontfamily\keraleeyamfont[
+  Path=assets/fonts/,
+  Script=Malayalam,
+  UprightFont=Keraleeyam-Regular.ttf
+]{Keraleeyam}
+
+% Latin sans font selection with fallback
+\IfFontExistsTF{TeX Gyre Heros}{
+  \newfontfamily\englishfont{TeX Gyre Heros}
+  \setsansfont{TeX Gyre Heros}
+}{
+  \IfFontExistsTF{Helvetica Neue}{
+    \newfontfamily\englishfont{Helvetica Neue}
+    \setsansfont{Helvetica Neue}
+  }{
+    \newfontfamily\englishfont{Arial}
+    \setsansfont{Arial}
+  }
+}
+
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{calc, backgrounds, shadows.blur}
+
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{tikzpicture}[remember picture, overlay]
+  % Background image - bg2.png fills entire page (full bright, no overlays)
+  \node[anchor=center, inner sep=0] at (current page.center) {
+    \includegraphics[width=\paperwidth, height=\paperheight, keepaspectratio=false]{bg2.png}
+  };
+
+  % ========================================
+  % HEADER SECTION
+  % ========================================
+  
+  % Logo (left side of header)
+  \node[anchor=north west] at ($(current page.north west)+(0.25cm,-0.1cm)$) {
+    \includegraphics[width=2.5cm]{logo.png}
+  };
+
+  % Association name
+  \node[anchor=west] at ($(current page.north west)+(3.25cm,-1.1cm)$) {
+    {\color{white}\malayalamfont\bfseries\fontsize{18}{20}\selectfont
+    നന്മ റസിഡന്റ്സ് അസോസിയേഷൻ}
+  };
+
+  % Location
+  \node[anchor=west] at ($(current page.north west)+(6.8cm,-1.7cm)$) {
+    {\color{white}\malayalamfont\bfseries\fontsize{13}{16}\selectfont
+    മണാശ്ശേരി}
+  };
+
+  % Registration number (top-right)
+  \node[anchor=north east, inner sep=0.15cm]
+        at ($(current page.north east)+(-0.15cm,0cm)$) {
+    {\color{white}\englishfont\fontsize{6}{8}\selectfont (REG NO: KKD/CA/798/2017)}
+  };
+
+  % ========================================
+  % MAIN CONTENT
+  % ========================================
+  \node[anchor=north, inner sep=0.2cm, align=center]
+        at ($(current page.north)+(0,-2.7cm)$) {
+    \parbox{14cm}{\centering
+
+      % --- Anniversary title --- (with gold underline)
+      {\color{bodytext}\keraleeyamfont\fontsize{32}{36}\selectfont
+        8-ാം വാർഷികാഘോഷം}\\[0.1em]
+      {\color{accentgold}\rule{5cm}{2pt}}\\[0.3em]
+
+      % --- Date & Time ---
+      {\color{bodytext}\malayalamfont\fontsize{12}{15}\selectfont
+        2025 ഡിസം: 27 ശനി രാവിലെ 9 മുതൽ രാത്രി 10 വരെ}\\[0.2em]
+
+      % --- Place ---
+      {\color{bodytext}\malayalamfont\fontsize{12}{15}\selectfont
+        സ്ഥലം: പാറക്കോട്ട്പറമ്പ്, വെസ്റ്റ് മണാശ്ശേരി}\\[0.4em]
+
+      % --- Chief Guests (side by side) ---
+      \begin{tabular}{@{}c@{\hspace{1cm}}c@{}}
+        \includegraphics[height=3.4cm]{images/Linto_Joseph_new.png}
+        &
+        \includegraphics[height=2.55cm]{images/Bindu_K_P_new.png}
+        \\[0.1em]
+        {\color{maintext}\malayalamfont\bfseries\fontsize{9}{12}\selectfont ശ്രീ. ലിന്റോ ജോസഫ്} &
+        {\color{maintext}\malayalamfont\bfseries\fontsize{9}{12}\selectfont ശ്രീമതി. ബിന്ദു കെ. പി.} \\[-0.15em]
+        {\color{tealDark}\malayalamfont\fontsize{7}{10}\selectfont ബഹു. എം.എൽ.എ, തിരുവമ്പാടി} &
+        {\color{tealDark}\malayalamfont\fontsize{7}{10}\selectfont ബഹു. കൗൺസിലർ, മുക്കം} \\[-0.15em]
+        {\color{deepTeal}\malayalamfont\fontsize{7}{10}\selectfont ഉദ്ഘാടനം} &
+        {\color{deepTeal}\malayalamfont\fontsize{7}{10}\selectfont മുഖ്യാതിഥി} \\
+      \end{tabular}\\[0.3em]
+
+      % --- Key Timings Box ---
+      \tikz \node[draw=deepTeal, line width=1.5pt, rounded corners=5pt, inner sep=0.35em, fill=white, opacity=0.95, text opacity=1] {
+        \begin{tabular}{@{}l@{\hspace{0.3cm}}l@{\hspace{0.6cm}}l@{\hspace{0.3cm}}l@{}}
+          {\color{bodytext}\malayalamfont\fontsize{8}{11}\selectfont കായികമത്സരങ്ങൾ} & {\color{bodytext}\englishfont\fontsize{8}{11}\selectfont 9 AM} &
+          {\color{bodytext}\malayalamfont\fontsize{8}{11}\selectfont ഉദ്ഘാടനം} & {\color{bodytext}\englishfont\fontsize{8}{11}\selectfont 10 AM} \\
+          {\color{bodytext}\malayalamfont\fontsize{8}{11}\selectfont കായികമത്സരങ്ങൾ തുടരും} & {\color{bodytext}\englishfont\fontsize{8}{11}\selectfont 11 AM} &
+          {\color{bodytext}\malayalamfont\fontsize{8}{11}\selectfont സ്റ്റേജ് പരിപാടികൾ} & {\color{bodytext}\englishfont\fontsize{8}{11}\selectfont 6 PM – 10 PM} \\
+        \end{tabular}
+      };
+
+      \vspace{0.25em}
+      % --- Exhibition highlight ---
+      \tikz \node[rounded corners=4pt, inner sep=0.3em, fill=white, opacity=0.9] {
+        {\color{tealDark}\nupuramfont\fontsize{10}{13}\selectfont
+          ചിത്രരചന, കരകൗശല പ്രദർശനം വേദിക്കരികിൽ}
+      };
+
+      \vspace{0.3em}
+      % --- Welcome message --- (white on teal strip)
+      \tikz \node[rounded corners=4pt, inner sep=0.4em, fill=deepTeal] {
+        {\color{white}\nupuramfont\bfseries\fontsize{18}{22}\selectfont
+        എല്ലാർക്കും സ്വാഗതം!}
+      };
+
+    }%
+  };
+
+\end{tikzpicture}
+
+\end{document}
+
