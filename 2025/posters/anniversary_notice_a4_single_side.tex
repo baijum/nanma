@@ -3,7 +3,7 @@
 % Output: single-page A4 (one side) — unified layout (notice + program on one page).
 %
 % Compile with:
-%   xelatex -output-directory assets/posters assets/posters/anniversary_notice_a4_single_side.tex
+%   xelatex -output-directory posters posters/anniversary_notice_a4_single_side.tex
 
 \usepackage{geometry}
 \geometry{top=0.4cm,bottom=0.4cm,left=0.5cm,right=0.5cm}
@@ -72,7 +72,7 @@
 
 % Nupuram font for letter/formal text (from local files)
 \newfontfamily\nupuramfont[
-  Path=assets/fonts/,
+  Path=../assets/fonts/,
   Script=Malayalam,
   UprightFont=Nupuram-Regular.ttf,
   BoldFont=Nupuram-Bold.ttf
@@ -80,7 +80,7 @@
 
 % Rachana font (from local files)
 \newfontfamily\rachanafont[
-  Path=assets/fonts/,
+  Path=../assets/fonts/,
   Script=Malayalam,
   UprightFont=Rachana-Regular.ttf,
   BoldFont=Rachana-Bold.ttf
@@ -88,7 +88,7 @@
 
 % Keraleeyam font for decorative titles (from local files)
 \newfontfamily\keraleeyamfont[
-  Path=assets/fonts/,
+  Path=../assets/fonts/,
   Script=Malayalam,
   UprightFont=Keraleeyam-Regular.ttf
 ]{Keraleeyam}
@@ -248,7 +248,7 @@
 
   % --- LOGO (independently positioned) ---
   \node[anchor=north west] at ($(frame.north west)+(-0.69cm,1.125cm)$) {
-    \includegraphics[width=3.9cm]{logo.png}
+    \includegraphics[width=3.9cm]{../logo.png}
   };
 
   % --- ASSOCIATION NAME (independently positioned) ---

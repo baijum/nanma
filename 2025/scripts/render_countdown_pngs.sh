@@ -4,8 +4,8 @@ set -euo pipefail
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 PROJECT_ROOT="$( cd "$SCRIPT_DIR/.." && pwd )"
 
-POSTER_TEX="$PROJECT_ROOT/assets/posters/countdown_poster.tex"
-POSTER_DIR="$PROJECT_ROOT/assets/posters"
+POSTER_TEX="$PROJECT_ROOT/posters/countdown_poster.tex"
+POSTER_DIR="$PROJECT_ROOT/posters"
 OUTPUT_DIR="$POSTER_DIR/generated"
 TEMP_TEX="$OUTPUT_DIR/_render_wrapper.tex"
 

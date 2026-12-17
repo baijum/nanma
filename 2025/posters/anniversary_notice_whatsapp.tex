@@ -3,7 +3,7 @@
 % Output: 1080x1920px equivalent
 %
 % Compile with:
-%   xelatex -output-directory assets/posters assets/posters/anniversary_notice_whatsapp.tex
+%   xelatex -output-directory posters posters/anniversary_notice_whatsapp.tex
 
 \usepackage{geometry}
 % Vertical format optimized for WhatsApp Status (9:16 ratio)
@@ -45,7 +45,7 @@
 
 % Nupuram font for formal text (from local files)
 \newfontfamily\nupuramfont[
-  Path=assets/fonts/,
+  Path=../assets/fonts/,
   Script=Malayalam,
   UprightFont=Nupuram-Regular.ttf,
   BoldFont=Nupuram-Bold.ttf
@@ -53,7 +53,7 @@
 
 % Keraleeyam font for decorative titles (from local files)
 \newfontfamily\keraleeyamfont[
-  Path=assets/fonts/,
+  Path=../assets/fonts/,
   Script=Malayalam,
   UprightFont=Keraleeyam-Regular.ttf
 ]{Keraleeyam}
@@ -109,7 +109,7 @@
   
   % Logo (left side of header)
   \node[anchor=north west] at ($(current page.north west)+(-0.15cm,0.1cm)$) {
-    \includegraphics[width=2.3cm]{logo.png}
+    \includegraphics[width=2.3cm]{../logo.png}
   };
 
   % Association name (on header band)

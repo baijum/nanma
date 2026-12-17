@@ -11,8 +11,9 @@
 *.fdb_latexmk
 *.fls
 
-# Generated poster PDFs
-assets/posters/*.pdf
+# Generated poster PDFs and PNGs
+*/posters/*.pdf
+*/posters/*.png
 
 # Notice images
 notice.jpg

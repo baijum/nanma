@@ -19,11 +19,11 @@
 \setotherlanguage{english}
 
 % Local Malayalam font selection
-% Uses fonts from assets/fonts/
+% Uses fonts from ../assets/fonts/
 
 \newfontfamily\malayalamfont[
     Script=Malayalam,
-    Path = /Users/bmuthuka/baijum/nanma/assets/fonts/,
+    Path = ../assets/fonts/,
     UprightFont = NotoSansMalayalam-Regular.ttf,
     BoldFont = NotoSansMalayalam-Bold.ttf,
     AutoFakeSlant = 0.15
@@ -31,7 +31,7 @@
 
 \newfontfamily\malayalamfontsf[
     Script=Malayalam,
-    Path = /Users/bmuthuka/baijum/nanma/assets/fonts/,
+    Path = ../assets/fonts/,
     UprightFont = NotoSansMalayalam-Regular.ttf,
     BoldFont = NotoSansMalayalam-Bold.ttf,
     AutoFakeSlant = 0.15
@@ -95,7 +95,7 @@
             \node[circle, inner sep=0pt, minimum size=1.8cm, fill=white] (bg) {};
             \node[circle, inner sep=0pt, minimum size=1.7cm, path picture={
                \node at (path picture bounding box.center){
-                   \includegraphics[width=1.8cm]{assets/posters/logo.jpg}
+                   \includegraphics[width=1.8cm]{posters/logo.jpg}
                };
             }] at (bg) {};
         \end{tikzpicture} & 

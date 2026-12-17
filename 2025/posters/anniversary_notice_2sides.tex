@@ -3,11 +3,11 @@
 % Output: 2-page A5 landscape PDF (Front + Back) suitable for duplex printing.
 % Duplex print tip (landscape): flip on SHORT edge.
 %
-% Compile with (outputs PDF into assets/posters/):
-%   xelatex -output-directory assets/posters assets/posters/anniversary_notice_2sides.tex
+% Compile with (outputs PDF into posters/):
+%   xelatex -output-directory posters posters/anniversary_notice_2sides.tex
 %
 % Optional A4 imposition (two A5 per A4 page):
-%   pdfjam --nup 1x2 --a4paper assets/posters/anniversary_notice_2sides.pdf -o assets/posters/anniversary_notice_2sides_a4.pdf
+%   pdfjam --nup 1x2 --a4paper posters/anniversary_notice_2sides.pdf -o posters/anniversary_notice_2sides_a4.pdf
 
 \usepackage{geometry}
 \geometry{margin=0.5cm}
@@ -146,7 +146,7 @@
   \parbox{18.8cm}{\centering
     % Association name with logo
     \begin{tabular}[b]{@{}c@{\hspace{0.4cm}}c@{}}
-      \includegraphics[width=2cm]{assets/posters/logo.jpg} &
+      \includegraphics[width=2cm]{posters/logo.jpg} &
       \raisebox{2em}{\malayalamfont\bfseries\fontsize{24}{28}\selectfont
         നന്മ റസിഡന്റ്സ് അസോസിയേഷൻ}
     \end{tabular}\\[0.6em]
@@ -191,7 +191,7 @@
   \parbox{18.8cm}{\centering
     % Header with logo + program title
     \begin{tabular}[b]{@{}c@{\hspace{0.4cm}}c@{}}
-      \includegraphics[width=1.6cm]{assets/posters/logo.jpg} &
+      \includegraphics[width=1.6cm]{posters/logo.jpg} &
       \raisebox{1.2em}{\malayalamfont\bfseries\fontsize{22}{26}\selectfont
         പരിപാടി ക്രമം}
     \end{tabular}\\[0.4em]
